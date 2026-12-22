@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Panel — Alammadi Smart Home Solutions</title>
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --surface: #181818;
+      --line: #2b2924;
+      --text: #f8f8f8;
+      --muted: #b6b0a4;
+      --gold: #d4a84f;
+      --gold-ink: #141414;
+      --ok: #4ade80;
+      --err: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .mark {
+      width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line);
+      display: grid; place-items: center; color: var(--gold); background: var(--bg);
+    }
+    .brand .ar { font-weight: 700; font-size: 17px; line-height: 1.1; }
+    .brand .en { font-size: 11px; letter-spacing: .18em; color: var(--gold); text-transform: uppercase; }
+    .hdr-actions { display: flex; gap: 8px; align-items: center; }
+    button, select, a.btn {
+      border: 1px solid var(--line); background: var(--bg); color: var(--text);
+      padding: 7px 11px; border-radius: 8px; font-size: 13px; text-decoration: none; cursor: pointer;
+    }
+    button.gold { background: var(--gold); color: var(--gold-ink); border-color: var(--gold); font-weight: 700; }
+    main { max-width: 1140px; margin: 28px auto; padding: 0 20px; display: grid; gap: 22px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px;
+    }
+    h2 { margin: 0 0 12px; font-size: 18px; color: var(--gold); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+    th { color: var(--muted); font-weight: 600; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .msg { font-size: 13px; color: var(--muted); min-height: 18px; }
+    .msg.err { color: var(--err); }
+    .msg.ok { color: var(--ok); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 52V28a18 18 0 0 1 36 0v24" />
+          <path d="M6 52h52" />
+          <path d="M22 44a13 13 0 0 1 20 0" />
+        </svg>
+      </div>
+      <div>
+        <div class="ar">العمادي</div>
+        <div class="en">Admin Console</div>
+      </div>
+    </div>
+    <div class="hdr-actions">
+      <a class="btn" href="../app/">Customer View</a>
+      <button id="refreshBtn" type="button">Refresh</button>
+      <button id="logoutBtn" type="button">Sign Out</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="msg" id="statusMsg">Checking admin session...</div>
+
+    <section class="card">
+      <h2>Gates &amp; Customer Linking</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Device</th>
+              <th>Location</th>
+              <th>State</th>
+              <th>Linked Customer</th>
+              <th>Physical Buttons Add-On</th>
+              <th>Save</th>
+            </tr>
+          </thead>
+          <tbody id="devicesBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Signed-Up Profiles</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Email</th>
+              <th>Name</th>
+              <th>Role</th>
+              <th>User ID</th>
+            </tr>
+          </thead>
+          <tbody id="profilesBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Recent Gate Events</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Device ID</th>
+              <th>Event / Command</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody id="eventsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+    const SUPABASE_URL = 'https://clnhjdsadmkakxyzhcci.supabase.co';
+    const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const statusMsg = document.getElementById('statusMsg');
+    const devicesBody = document.getElementById('devicesBody');
+    const profilesBody = document.getElementById('profilesBody');
+    const eventsBody = document.getElementById('eventsBody');
+
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session?.user) window.location.replace('../login/');
+
+    const { data: myProfile, error: roleErr } = await supabase
+      .from('profiles')
+      .select('role')
+      .eq('id', session.user.id)
+      .single();
+
+    if (roleErr || myProfile?.role !== 'admin') {
+      window.location.replace('../app/');
+    }
+
+    function setStatus(text, type = '') {
+      statusMsg.textContent = text;
+      statusMsg.className = 'msg ' + type;
+    }
+
+    async function loadAll() {
+      setStatus('Loading profiles, gates, and events...');
+
+      const [profilesRes, devicesRes, eventsRes] = await Promise.all([
+        supabase.from('profiles').select('id, email, full_name, role, created_at').order('created_at', { ascending: false }),
+        supabase.from('devices').select('*').order('created_at', { ascending: true }),
+        supabase.from('gate_events').select('*').order('created_at', { ascending: false }).limit(25)
+      ]);
+
+      if (profilesRes.error || devicesRes.error) {
+        setStatus((profilesRes.error || devicesRes.error).message, 'err');
+        return;
+      }
+
+      const profiles = profilesRes.data || [];
+      const devices = devicesRes.data || [];
+      const events = eventsRes.error ? [] : (eventsRes.data || []);
+
+      profilesBody.innerHTML = profiles.map((p) => `
+        <tr>
+          <td>${p.email}</td>
+          <td>${p.full_name || '—'}</td>
+          <td>${p.role}</td>
+          <td class="muted">${p.id}</td>
+        </tr>
+      `).join('');
+
+      devicesBody.innerHTML = '';
+      for (const dev of devices) {
+        const tr = document.createElement('tr');
+        const options = [
+          `<option value="">Unassigned</option>`,
+          ...profiles.map((p) => `<option value="${p.id}" ${p.id === dev.owner_id ? 'selected' : ''}>${p.email}</option>`)
+        ].join('');
+
+        tr.innerHTML = `
+          <td><strong>${dev.name || dev.device_id || dev.id}</strong></td>
+          <td class="muted">${dev.location || '—'}</td>
+          <td>${dev.last_state || 'UNKNOWN'}</td>
+          <td><select data-owner>${options}</select></td>
+          <td>
+            <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+              <input type="checkbox" data-phys ${dev.physical_buttons_enabled ? 'checked' : ''} />
+              <span>Enabled</span>
+            </label>
+          </td>
+          <td><button class="gold" type="button" data-save>Save</button></td>
+        `;
+
+        tr.querySelector('[data-save]').addEventListener('click', async () => {
+          const ownerId = tr.querySelector('[data-owner]').value || null;
+          const physEnabled = tr.querySelector('[data-phys]').checked;
+          setStatus(`Saving ${dev.name || dev.id}...`);
+
+          const { error } = await supabase
+            .from('devices')
+            .update({
+              owner_id: ownerId,
+              physical_buttons_enabled: physEnabled
+            })
+            .eq('id', dev.id);
+
+          if (error) {
+            setStatus(error.message, 'err');
+            return;
+          }
+          setStatus(`Updated ${dev.name || dev.id}.`, 'ok');
+        });
+
+        devicesBody.appendChild(tr);
+      }
+
+      if (eventsRes.error) {
+        eventsBody.innerHTML = `<tr><td colspan="4" class="muted">Events table not readable or empty: ${eventsRes.error.message}</td></tr>`;
+      } else if (!events.length) {
+        eventsBody.innerHTML = `<tr><td colspan="4" class="muted">No recent gate events.</td></tr>`;
+      } else {
+        eventsBody.innerHTML = events.map((ev) => `
+          <tr>
+            <td class="muted">${new Date(ev.created_at).toLocaleString()}</td>
+            <td>${ev.device_id || '—'}</td>
+            <td>${ev.event_type || ev.command || 'event'}</td>
+            <td class="muted">${JSON.stringify(ev.payload || ev.meta || {})}</td>
+          </tr>
+        `).join('');
+      }
+
+      setStatus(`Loaded ${profiles.length} profiles and ${devices.length} gates.`, 'ok');
+    }
+
+    document.getElementById('refreshBtn').addEventListener('click', loadAll);
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      await supabase.auth.signOut();
+      window.location.replace('../login/');
+    });
+
+    await loadAll();
+  </script>
+</body>
+</html>
