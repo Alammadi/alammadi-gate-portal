@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Gates — Alammadi Smart Home Solutions</title>
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --surface: #181818;
+      --line: #2b2924;
+      --text: #f8f8f8;
+      --muted: #b6b0a4;
+      --gold: #d4a84f;
+      --gold-ink: #141414;
+      --ok: #4ade80;
+      --err: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .mark {
+      width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line);
+      display: grid; place-items: center; color: var(--gold); background: var(--bg);
+    }
+    .brand .ar { font-weight: 700; font-size: 17px; line-height: 1.1; }
+    .brand .en { font-size: 11px; letter-spacing: .18em; color: var(--gold); text-transform: uppercase; }
+    .hdr-actions { display: flex; gap: 8px; align-items: center; }
+    button {
+      border: 1px solid var(--line); background: var(--bg); color: var(--text);
+      padding: 8px 13px; border-radius: 8px; font-size: 13px; cursor: pointer;
+    }
+    button.gold { background: var(--gold); color: var(--gold-ink); border-color: var(--gold); font-weight: 700; }
+    main { max-width: 920px; margin: 32px auto; padding: 0 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px;
+    }
+    .device-card { cursor: pointer; transition: border-color .15s; }
+    .device-card:hover { border-color: var(--gold); }
+    .pill {
+      display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px;
+      border: 1px solid var(--line); color: var(--gold);
+    }
+    .gate-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .gauge-wrap { margin: 20px 0; }
+    .gauge-bar {
+      height: 12px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); overflow: hidden;
+    }
+    .gauge-fill { height: 100%; width: 0%; background: var(--gold); transition: width .35s ease; }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    .controls button { padding: 12px 18px; font-size: 15px; font-weight: 600; }
+    .addon-box {
+      margin-top: 18px; padding: 14px 16px; border-radius: 10px;
+      border: 1px solid var(--line); background: var(--bg);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .muted { color: var(--muted); font-size: 13px; }
+    .msg { margin-top: 12px; font-size: 13px; color: var(--muted); }
+    .msg.err { color: var(--err); }
+    .msg.ok { color: var(--ok); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 52V28a18 18 0 0 1 36 0v24" />
+          <path d="M6 52h52" />
+          <path d="M22 44a13 13 0 0 1 20 0" />
+        </svg>
+      </div>
+      <div>
+        <div class="ar">العمادي</div>
+        <div class="en">My Gates</div>
+      </div>
+    </div>
+    <div class="hdr-actions">
+      <button id="backBtn" type="button" style="display:none;">All Devices</button>
+      <button id="langBtn" type="button">AR</button>
+      <button id="logoutBtn" type="button">Sign Out</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="pickerView">
+      <h1 style="margin:0 0 6px;font-size:26px;">Select Your Gate</h1>
+      <p class="muted" id="userEmail"></p>
+      <div class="grid" id="deviceList" style="margin-top:18px;"></div>
+      <div class="msg" id="pickerMsg"></div>
+    </section>
+
+    <section id="gateView" style="display:none;">
+      <div class="card">
+        <div class="gate-top">
+          <div>
+            <h1 id="gateName" style="margin:0;font-size:26px;">Gate</h1>
+            <div class="muted" id="gateLocation"></div>
+          </div>
+          <span class="pill" id="gateStatus">UNKNOWN</span>
+        </div>
+
+        <div class="gauge-wrap">
+          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;">
+            <span class="muted">Position Gauge</span>
+            <span id="gaugePct">0%</span>
+          </div>
+          <div class="gauge-bar"><div class="gauge-fill" id="gaugeFill"></div></div>
+        </div>
+
+        <div class="controls">
+          <button class="gold" data-cmd="OPEN" type="button">OPEN</button>
+          <button data-cmd="CLOSE" type="button">CLOSE</button>
+          <button data-cmd="STOP" type="button">STOP</button>
+        </div>
+
+        <div class="addon-box" id="addonBox" style="display:none;">
+          <div>
+            <div style="font-weight:600;">Physical Wall Buttons</div>
+            <div class="muted">Paid add-on active — enable or disable local pushbuttons.</div>
+          </div>
+          <button id="togglePhysBtn" type="button">Enabled</button>
+        </div>
+
+        <div class="msg" id="gateMsg"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+    const SUPABASE_URL = 'https://clnhjdsadmkakxyzhcci.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_BoGuRM4Q9ij6XR_6SvOEIA_LiUmW0e3';
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session?.user) window.location.replace('../login/');
+
+    const user = session.user;
+    document.getElementById('userEmail').textContent = user.email || '';
+
+    const pickerView = document.getElementById('pickerView');
+    const gateView = document.getElementById('gateView');
+    const deviceList = document.getElementById('deviceList');
+    const pickerMsg = document.getElementById('pickerMsg');
+    const gateMsg = document.getElementById('gateMsg');
+    const backBtn = document.getElementById('backBtn');
+    const addonBox = document.getElementById('addonBox');
+    const togglePhysBtn = document.getElementById('togglePhysBtn');
+
+    let currentDevice = null;
+    let physActive = true;
+
+    function applyStateGauge(state) {
+      const s = (state || 'UNKNOWN').toUpperCase();
+      document.getElementById('gateStatus').textContent = s;
+      const pct = s === 'OPEN' ?
