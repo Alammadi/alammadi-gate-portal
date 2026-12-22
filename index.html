@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alammadi Smart Home Solutions — العمادي</title>
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --surface: #181818;
+      --line: #2b2924;
+      --text: #f8f8f8;
+      --muted: #b6b0a4;
+      --gold: #d4a84f;
+      --gold-ink: #141414;
+      --paper: #f4efe6;
+      --paper-ink: #141414;
+      --paper-gold: #9e7b34;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 28px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(15, 15, 15, 0.92);
+      backdrop-filter: blur(8px);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: var(--surface);
+      color: var(--gold);
+      flex: 0 0 auto;
+    }
+    .brand-copy .ar {
+      font-weight: 700;
+      font-size: 18px;
+      line-height: 1.1;
+    }
+    .brand-copy .en {
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    .brand-copy .sub {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .actions { display: flex; gap: 10px; align-items: center; }
+    button, a.btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 15px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    a.btn.primary {
+      background: var(--gold);
+      color: var(--gold-ink);
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+    main { max-width: 1020px; margin: 48px auto; padding: 0 20px; }
+    .banner {
+      background: var(--paper);
+      color: var(--paper-ink);
+      border-radius: 16px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+    }
+    .banner .tag {
+      color: var(--paper-gold);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 10px; font-size: clamp(28px, 4vw, 42px); line-height: 1.12; }
+    p.lead { margin: 0; color: #4a463f; max-width: 58ch; line-height: 1.6; }
+    .banner-icon { color: var(--paper-gold); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 18px; color: var(--gold); }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 52V28a18 18 0 0 1 36 0v24" />
+          <path d="M6 52h52" />
+          <path d="M22 44a13 13 0 0 1 20 0" />
+          <path d="M27 48a7 7 0 0 1 10 0" />
+          <circle cx="32" cy="51" r="1.5" fill="currentColor" stroke="none" />
+        </svg>
+      </div>
+      <div class="brand-copy">
+        <div class="ar">العمادي</div>
+        <div class="en">Alammadi</div>
+        <div class="sub">Smart Home Solutions</div>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="langBtn" type="button">AR</button>
+      <a class="btn primary" id="loginLink" href="./login/">Login</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="banner">
+      <div>
+        <div class="tag" id="tagText">حلول المنازل الذكية · SMART HOME SOLUTIONS</div>
+        <h1 id="heroTitle">Automated Gate &amp; Villa Control</h1>
+        <p class="lead" id="heroSub">Direct MQTT gate hardware, role-based access, and optional paid add-ons managed cleanly from your portal.</p>
+      </div>
+      <div class="banner-icon" aria-hidden="true">
+        <svg width="88" height="88" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 52V28a18 18 0 0 1 36 0v24" />
+          <path d="M6 52h52" />
+          <path d="M22 44a13 13 0 0 1 20 0" />
+          <path d="M27 48a7 7 0 0 1 10 0" />
+          <circle cx="32" cy="51" r="1.5" fill="currentColor" stroke="none" />
+        </svg>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h3 id="c1Title">Smart Gate Controller</h3>
+        <p id="c1Body">Open, close, and stop your gate with live state feedback and event history.</p>
+      </article>
+      <article class="card">
+        <h3 id="c2Title">Physical Buttons Add-On</h3>
+        <p id="c2Body">Optional wall/remote button enablement controlled by billing status in the admin panel.</p>
+      </article>
+      <article class="card">
+        <h3 id="c3Title">Multi-Villa Portal</h3>
+        <p id="c3Body">Sign in once to view only the villas linked to your account.</p>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const copy = {
+      en: { dir:'ltr', lang:'en', toggle:'AR', login:'Login', tag:'حلول المنازل الذكية · SMART HOME SOLUTIONS', h1:'Automated Gate & Villa Control', sub:'Direct MQTT gate hardware, role-based access, and optional paid add-ons managed cleanly from your portal.', c1t:'Smart Gate Controller', c1b:'Open, close, and stop your gate with live state feedback and event history.', c2t:'Physical Buttons Add-On', c2b:'Optional wall/remote button enablement controlled by billing status in the admin panel.', c3t:'Multi-Villa Portal', c3b:'Sign in once to view only the villas linked to your account.' },
+      ar: { dir:'rtl', lang:'ar', toggle:'EN', login:'دخول', tag:'العمادي · حلول المنازل الذكية', h1:'تحكم ذكي بالبوابات والفلل', sub:'عتاد MQTT مباشر، صلاحيات حسب الدور، وإضافات مدفوعة تُدار من لوحة المشرف.', c1t:'متحكم البوابة الذكي', c1b:'فتح وإغلاق وإيقاف البوابة مع متابعة الحالة وسجل العمليات.', c2t:'إضافة الأزرار الفيزيائية', c2b:'تفعيل أو تعطيل الأزرار الجدارية حسب حالة الاشتراك من لوحة المشرف.', c3t:'بوابة متعددة الفلل', c3b:'سجّل دخولك مرة واحدة لعرض الفلل المرتبطة بحسابك فقط.' }
+    };
+    let cur = 'en';
+    document.getElementById('langBtn').addEventListener('click', () => {
+      cur = cur === 'en' ? 'ar' : 'en';
+      const t = copy[cur];
+      document.documentElement.lang = t.lang;
+      document.documentElement.dir = t.dir;
+      langBtn.textContent = t.toggle;
+      loginLink.textContent = t.login;
+      tagText.textContent = t.tag;
+      heroTitle.textContent = t.h1;
+      heroSub.textContent = t.sub;
+      c1Title.textContent = t.c1t; c1Body.textContent = t.c1b;
+      c2Title.textContent = t.c2t; c2Body.textContent = t.c2b;
+      c3Title.textContent = t.c3t; c3Body.textContent = t.c3b;
+    });
+  </script>
+</body>
+</html>
