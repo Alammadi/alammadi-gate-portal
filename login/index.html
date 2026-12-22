@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login — Alammadi Smart Home Solutions</title>
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --surface: #181818;
+      --line: #2b2924;
+      --text: #f8f8f8;
+      --muted: #b6b0a4;
+      --gold: #d4a84f;
+      --gold-ink: #141414;
+      --err: #f87171;
+      --ok: #4ade80;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+    .panel {
+      width: 100%;
+      max-width: 430px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 28px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .mark {
+      width: 42px; height: 42px; border-radius: 10px; border: 1px solid var(--line);
+      display: grid; place-items: center; color: var(--gold); background: var(--bg);
+    }
+    .brand .ar { font-weight: 700; font-size: 18px; line-height: 1.1; }
+    .brand .en { font-size: 11px; letter-spacing: .2em; color: var(--gold); text-transform: uppercase; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+    .tab {
+      padding: 9px; border-radius: 8px; border: 1px solid var(--line);
+      background: var(--bg); color: var(--muted); cursor: pointer; font-weight: 600;
+    }
+    .tab.active { border-color: var(--gold); color: var(--gold); }
+    label { display: block; font-size: 13px; color: var(--muted); margin: 12px 0 6px; }
+    input {
+      width: 100%; padding: 11px 12px; border-radius: 8px;
+      border: 1px solid var(--line); background: var(--bg); color: var(--text); font-size: 14px;
+    }
+    button.submit {
+      width: 100%; margin-top: 18px; padding: 11px; border-radius: 8px;
+      border: 0; background: var(--gold); color: var(--gold-ink);
+      font-weight: 700; font-size: 15px; cursor: pointer;
+    }
+    .msg { margin-top: 12px; font-size: 13px; min-height: 18px; color: var(--muted); }
+    .msg.err { color: var(--err); }
+    .msg.ok { color: var(--ok); }
+    .foot { margin-top: 16px; display: flex; justify-content: space-between; font-size: 13px; }
+    a { color: var(--gold); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 52V28a18 18 0 0 1 36 0v24" />
+          <path d="M6 52h52" />
+          <path d="M22 44a13 13 0 0 1 20 0" />
+        </svg>
+      </div>
+      <div>
+        <div class="ar">العمادي</div>
+        <div class="en">Alammadi Portal</div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab active" id="tabLogin">Sign In</button>
+      <button type="button" class="tab" id="tabSignup">Sign Up</button>
+    </div>
+
+    <form id="authForm">
+      <div id="nameWrap" style="display:none;">
+        <label for="fullName">Full Name</label>
+        <input id="fullName" type="text" autocomplete="name" placeholder="Villa owner name" />
+      </div>
+      <label for="email">Email</label>
+      <input id="email" type="email" required autocomplete="email" placeholder="name@example.com" />
+      <label for="password">Password</label>
+      <input id="password" type="password" required autocomplete="current-password" minlength="6" />
+      <button type="submit" class="submit" id="submitBtn">Sign In</button>
+      <div class="msg" id="msg"></div>
+    </form>
+
+    <div class="foot">
+      <a href="../">Back to Store</a>
+      <button type="button" id="langBtn" style="background:none;border:0;color:var(--muted);cursor:pointer;">AR</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+    const SUPABASE_URL = 'https://clnhjdsadmkakxyzhcci.supabase.co';
+    const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    let mode = 'login';
+    const tabLogin = document.getElementById('tabLogin');
+    const tabSignup = document.getElementById('tabSignup');
+    const nameWrap = document.getElementById('nameWrap');
+    const submitBtn = document.getElementById('submitBtn');
+    const msg = document.getElementById('msg');
+
+    function setMode(next) {
+      mode = next;
+      tabLogin.classList.toggle('active', mode === 'login');
+      tabSignup.classList.toggle('active', mode === 'signup');
+      nameWrap.style.display = mode === 'signup' ? 'block' : 'none';
+      submitBtn.textContent = mode === 'login' ? 'Sign In' : 'Create Account';
+      msg.textContent = '';
+      msg.className = 'msg';
+    }
+
+    async function routeByRole(userId) {
+      const { data, error } = await supabase
+        .from('profiles')
+        .select('role')
+        .eq('id', userId)
+        .single();
+      if (error) {
+        msg.textContent = 'Signed in, but profile lookup failed: ' + error.message;
+        msg.className = 'msg err';
+        return;
+      }
+      window.location.replace(data.role === 'admin' ? '../admin/' : '../app/');
+    }
+
+    tabLogin.addEventListener('click', () => setMode('login'));
+    tabSignup.addEventListener('click', () => setMode('signup'));
+
+    const { data: { session } } = await supabase.auth.getSession();
+    if (session?.user) {
+      await routeByRole(session.user.id);
+    }
+
+    document.getElementById('authForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      msg.textContent = 'Working...';
+      msg.className = 'msg';
+
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const fullName = document.getElementById('fullName').value.trim();
+
+      if (mode === 'login') {
+        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error) {
+          msg.textContent = error.message;
+          msg.className = 'msg err';
+          return;
+        }
+        await routeByRole(data.user.id);
+      } else {
+        const { data, error } = await supabase.auth.signUp({
+          email,
+          password,
+          options: { data: { full_name: fullName } }
+        });
+        if (error) {
+          msg.textContent = error.message;
+          msg.className = 'msg err';
+          return;
+        }
+        if (data.session?.user) {
+          await routeByRole(data.session.user.id);
+        } else {
+          msg.textContent = 'Account created. Confirm your email if required, then sign in.';
+          msg.className = 'msg ok';
+        }
+      }
+    });
+
+    let ar = false;
+    document.getElementById('langBtn').addEventListener('click', () => {
+      ar = !ar;
+      document.documentElement.dir = ar ? 'rtl' : 'ltr';
+      tabLogin.textContent = ar ? 'تسجيل الدخول' : 'Sign In';
+      tabSignup.textContent = ar ? 'إنشاء حساب' : 'Sign Up';
+      submitBtn.textContent = ar ? (mode === 'login' ? 'دخول' : 'إنشاء حساب') : (mode === 'login' ? 'Sign In' : 'Create Account');
+      document.getElementById('langBtn').textContent = ar ? 'EN' : 'AR';
+    });
+  </script>
+</body>
+</html>
