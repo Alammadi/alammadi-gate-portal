@@ -170,4 +170,135 @@
     function applyStateGauge(state) {
       const s = (state || 'UNKNOWN').toUpperCase();
       document.getElementById('gateStatus').textContent = s;
-      const pct = s === 'OPEN' ?
+      const pct = s === 'OPEN' ? 100 : s === 'OPENING' ? 60 : s === 'CLOSING' ? 35 : 0;
+      document.getElementById('gaugeFill').style.width = pct + '%';
+      document.getElementById('gaugePct').textContent = pct + '%';
+    }
+
+    async function loadDevices() {
+      pickerMsg.textContent = 'Loading your gates...';
+      const { data, error } = await supabase
+        .from('devices')
+        .select('*')
+        .eq('owner_id', user.id)
+        .order('updated_at', { ascending: true });
+
+      if (error) {
+        pickerMsg.textContent = error.message;
+        pickerMsg.className = 'msg err';
+        return;
+      }
+
+      pickerMsg.textContent = '';
+      deviceList.innerHTML = '';
+
+      if (!data?.length) {
+        pickerMsg.textContent = 'No gates are linked to your account yet. Contact Alammadi admin.';
+        return;
+      }
+
+      for (const dev of data) {
+        const label = dev.villa_name || dev.mqtt_topic_prefix || 'Villa Gate';
+        const card = document.createElement('div');
+        card.className = 'card device-card';
+        card.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong>${label}</strong>
+            <span class="pill">${dev.last_state || 'UNKNOWN'}</span>
+          </div>
+          <div class="muted" style="margin-top:8px;">${dev.mqtt_topic_prefix || 'Smart Gate'}</div>
+        `;
+        card.addEventListener('click', () => openDevice(dev));
+        deviceList.appendChild(card);
+      }
+    }
+
+    function openDevice(dev) {
+      currentDevice = dev;
+      pickerView.style.display = 'none';
+      gateView.style.display = 'block';
+      backBtn.style.display = 'inline-block';
+      gateMsg.textContent = '';
+
+      document.getElementById('gateName').textContent = dev.villa_name || dev.mqtt_topic_prefix || 'Villa Gate';
+      document.getElementById('gateLocation').textContent = dev.mqtt_topic_prefix || '';
+      applyStateGauge(dev.last_state);
+
+      if (dev.physical_buttons_enabled) {
+        addonBox.style.display = 'flex';
+        physActive = dev.physical_buttons_active !== false;
+        togglePhysBtn.textContent = physActive ? 'Enabled' : 'Disabled';
+      } else {
+        addonBox.style.display = 'none';
+      }
+    }
+
+    async function sendCommand(command) {
+      if (!currentDevice) return;
+      gateMsg.textContent = `Sending ${command}...`;
+      gateMsg.className = 'msg';
+
+      const { data, error } = await supabase.functions.invoke('gate-command', {
+        body: { device_id: currentDevice.id, command }
+      });
+
+      if (error) {
+        gateMsg.textContent = error.message;
+        gateMsg.className = 'msg err';
+        return;
+      }
+
+      if (command === 'OPEN') applyStateGauge('OPENING');
+      if (command === 'CLOSE') applyStateGauge('CLOSING');
+      gateMsg.textContent = data?.message || `${command} sent.`;
+      gateMsg.className = 'msg ok';
+    }
+
+    document.querySelectorAll('[data-cmd]').forEach((btn) => {
+      btn.addEventListener('click', () => sendCommand(btn.dataset.cmd));
+    });
+
+    togglePhysBtn.addEventListener('click', async () => {
+      if (!currentDevice?.physical_buttons_enabled) return;
+      const next = !physActive;
+      const { error } = await supabase.functions.invoke('gate-command', {
+        body: {
+          device_id: currentDevice.id,
+          command: next ? 'PHYS_ENABLE' : 'PHYS_DISABLE'
+        }
+      });
+      if (error) {
+        gateMsg.textContent = error.message;
+        gateMsg.className = 'msg err';
+        return;
+      }
+      physActive = next;
+      togglePhysBtn.textContent = physActive ? 'Enabled' : 'Disabled';
+      gateMsg.textContent = `Physical buttons ${physActive ? 'enabled' : 'disabled'}.`;
+      gateMsg.className = 'msg ok';
+    });
+
+    backBtn.addEventListener('click', () => {
+      currentDevice = null;
+      gateView.style.display = 'none';
+      pickerView.style.display = 'block';
+      backBtn.style.display = 'none';
+      loadDevices();
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      await supabase.auth.signOut();
+      window.location.replace('../login/');
+    });
+
+    let ar = false;
+    document.getElementById('langBtn').addEventListener('click', () => {
+      ar = !ar;
+      document.documentElement.dir = ar ? 'rtl' : 'ltr';
+      document.getElementById('langBtn').textContent = ar ? 'EN' : 'AR';
+    });
+
+    await loadDevices();
+  </script>
+</body>
+</html>
