@@ -37,9 +37,21 @@ label.f input:focus,.sel:focus{border-color:var(--gold);outline:0}
 .pill{display:inline-block;padding:3px 12px;border-radius:99px;font-size:.78rem;font-weight:700;background:#262320;color:var(--mu);border:1px solid var(--ln)}
 .p-OPEN{color:var(--grn)}.p-CLOSED{color:#ff7a72}.p-STOPPED{color:var(--yel)}.p-OPENING,.p-CLOSING{color:var(--gold)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+header.top nav{border-top:1px solid var(--ln)}header.top nav .in{height:46px;overflow-x:auto;white-space:nowrap;gap:6px;justify-content:flex-start;scrollbar-width:none}
+header.top nav a,header.top nav button{padding:6px 14px;border-radius:99px;font-size:.88rem;font-weight:600;color:var(--mu);text-decoration:none;flex:none}
+header.top nav a:hover,header.top nav button:hover{color:var(--tx)}header.top nav a.on{color:var(--gold);background:var(--s2)}
+label.f textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border-radius:12px;border:1px solid var(--ln);background:#0f0f0f;resize:vertical}
+label.f textarea:focus{border-color:var(--gold);outline:0}.chk{display:flex;gap:10px;align-items:center;margin-bottom:14px}.chk input{width:20px;height:20px;accent-color:var(--gold)}
+.mut{color:var(--mu);font-size:.9rem}
+.msgs{height:300px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:10px 2px;margin:10px 0}
+.bub{max-width:82%;padding:9px 13px;border-radius:14px;font-size:.92rem;white-space:pre-wrap;word-break:break-word}.bub.me{align-self:flex-end;background:var(--gold);color:#17120a;border-end-end-radius:4px}.bub.ad{align-self:flex-start;background:#262320;border-end-start-radius:4px}
+.bub time{display:block;font-size:.68rem;opacity:.7;margin-top:2px}
+.cform{display:flex;gap:8px}.cform textarea{flex:1;border-radius:12px;border:1px solid var(--ln);background:#0f0f0f;padding:10px 12px;resize:none;min-height:44px}.cform textarea:focus{border-color:var(--gold);outline:0}
 .box{min-height:calc(100vh - 64px);display:grid;place-items:center;padding:28px 0}.mk2{width:64px;height:64px;color:var(--gold)}.hd{text-align:center;margin-bottom:18px}.hd h1{font-size:1.6rem;margin-top:6px}.hd p{color:var(--mu)}
 .tabs{display:grid;grid-template-columns:1fr 1fr;background:#0f0f0f;border:1px solid var(--ln);border-radius:12px;padding:4px;margin-bottom:18px}.tabs button{height:42px;border-radius:9px;font-weight:700;color:var(--mu)}.tabs button.on{background:var(--s2);color:var(--gold);box-shadow:inset 0 0 0 1px var(--ln)}
-form .btn{width:100%}.sub{display:block;text-align:center;margin-top:16px;color:var(--mu);font-size:.9rem}</style>
+form .btn{width:100%}.sub{display:block;text-align:center;margin-top:16px;color:var(--mu);font-size:.9rem}.or{display:flex;align-items:center;gap:12px;color:var(--mu);font-size:.8rem;margin:18px 0}.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--ln)}
+.oa{display:grid;gap:10px}.oa .btn{width:100%;background:#fff;color:#1f1f1f;border-color:#fff}.oa .btn.ap{background:#000;color:#fff;border-color:#3a3a3a}.oa svg{width:20px;height:20px;flex:none}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 104V54a36 36 0 0 1 72 0v50M10 104h100M34 88a26 26 0 0 1 52 0M46 88a14 14 0 0 1 28 0"/></g><circle cx="60" cy="88" r="4" fill="currentColor"/></symbol></svg>
@@ -50,7 +62,8 @@ form .btn{width:100%}.sub{display:block;text-align:center;margin-top:16px;color:
 <div id="signed" hidden><p style="margin-bottom:14px"><span data-i18n="signedAs"></span> <b id="who"></b></p><div class="cta" style="display:flex;gap:10px"><button class="btn gold" id="retry" data-i18n="retry"></button><button class="btn" id="so" data-i18n="signOut"></button></div></div>
 <div id="forms"><div class="tabs" role="tablist"><button id="tIn" class="on" type="button" data-i18n="tIn"></button><button id="tUp" type="button" data-i18n="tUp"></button></div>
 <form id="fIn" novalidate><label class="f"><span data-i18n="email"></span><input id="e1" type="email" dir="ltr" autocomplete="username" required></label><label class="f"><span data-i18n="pw"></span><input id="p1" type="password" dir="ltr" autocomplete="current-password" required></label><button class="btn gold" id="b1" type="submit" data-i18n="bIn"></button></form>
-<form id="fUp" novalidate hidden><label class="f"><span data-i18n="name"></span><input id="n2" autocomplete="name"></label><label class="f"><span data-i18n="email"></span><input id="e2" type="email" dir="ltr" autocomplete="username" required></label><label class="f"><span data-i18n="pw"></span><input id="p2" type="password" dir="ltr" autocomplete="new-password" minlength="8" required></label><button class="btn gold" id="b2" type="submit" data-i18n="bUp"></button></form></div>
+<form id="fUp" novalidate hidden><label class="f"><span data-i18n="name"></span><input id="n2" autocomplete="name"></label><label class="f"><span data-i18n="email"></span><input id="e2" type="email" dir="ltr" autocomplete="username" required></label><label class="f"><span data-i18n="pw"></span><input id="p2" type="password" dir="ltr" autocomplete="new-password" minlength="8" required></label><button class="btn gold" id="b2" type="submit" data-i18n="bUp"></button></form>
+<div class="or"><span data-i18n="or"></span></div><div class="oa"><button class="btn" id="og" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span data-i18n="gG"></span></button><button class="btn ap" id="oap" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-1-2.5-3.8zM14.1 5.8c.6-.8 1.1-1.9.9-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1.1.1 2.2-.5 2.8-1.3z"/></svg><span data-i18n="gA"></span></button></div></div>
 <a class="sub" href="../" data-i18n="back"></a></div></div></main>
 <script type="module">
 import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
@@ -66,7 +79,7 @@ const $=id=>document.getElementById(id);
 function banner(text,kind){const b=$("banner");b.textContent=text||"";b.className="banner "+(kind||"err");b.hidden=!text}
 const errText=(e,s)=>[s&&("HTTP "+s),e&&e.code,e&&e.message,e&&e.hint].filter(Boolean).join(" · ");
 const norm=v=>{let x=v;if(typeof x==="string"&&x.trim().startsWith("{")){try{x=JSON.parse(x)}catch(e){}}if(x&&typeof x==="object")x=x.state||x.status||"";x=String(x==null?"":x).trim().toUpperCase();return["CLOSED","OPENING","OPEN","CLOSING","STOPPED"].includes(x)?x:"UNKNOWN"};
-const D={"en": {"title": "Customer portal", "sub": "Sign in to control your gate.", "tIn": "Sign in", "tUp": "Create account", "name": "Full name", "email": "Email", "pw": "Password", "bIn": "Sign in", "bUp": "Create account", "wait": "Please wait…", "fill": "Enter your email and password.", "short": "Use at least 8 characters for the password.", "errCred": "Incorrect email or password.", "checkMail": "Account created. Check your email to confirm it, then sign in.", "profErr": "Signed in, but your profile couldn't be loaded", "noProf": "Signed in, but your profile couldn't be created", "signedAs": "Signed in as", "retry": "Try again", "signOut": "Sign out", "back": "Back to site"}, "ar": {"title": "بوابة العملاء", "sub": "سجّل الدخول للتحكم في بوابتك.", "tIn": "تسجيل الدخول", "tUp": "إنشاء حساب", "name": "الاسم الكامل", "email": "البريد الإلكتروني", "pw": "كلمة المرور", "bIn": "تسجيل الدخول", "bUp": "إنشاء حساب", "wait": "يرجى الانتظار…", "fill": "أدخل البريد الإلكتروني وكلمة المرور.", "short": "استخدم 8 أحرف على الأقل لكلمة المرور.", "errCred": "البريد الإلكتروني أو كلمة المرور غير صحيحة.", "checkMail": "تم إنشاء الحساب. تحقق من بريدك لتأكيده ثم سجّل الدخول.", "profErr": "تم تسجيل الدخول لكن تعذّر تحميل ملفك الشخصي", "noProf": "تم تسجيل الدخول لكن تعذّر إنشاء ملفك الشخصي", "signedAs": "مسجّل الدخول باسم", "retry": "حاول مرة أخرى", "signOut": "تسجيل الخروج", "back": "العودة إلى الموقع"}};
+const D={"en": {"title": "Customer portal", "sub": "Sign in to control your gate.", "tIn": "Sign in", "tUp": "Create account", "name": "Full name", "email": "Email", "pw": "Password", "bIn": "Sign in", "bUp": "Create account", "wait": "Please wait…", "fill": "Enter your email and password.", "short": "Use at least 8 characters for the password.", "errCred": "Incorrect email or password.", "checkMail": "Account created. Check your email to confirm it, then sign in.", "profErr": "Signed in, but your profile couldn't be loaded", "noProf": "Signed in, but your profile couldn't be created", "signedAs": "Signed in as", "retry": "Try again", "signOut": "Sign out", "back": "Back to site", "or": "or", "gG": "Continue with Google", "gA": "Continue with Apple", "badEmail": "That email address was rejected. Please use a real email you can access (test or reserved addresses like test@gmail.com aren't accepted).", "devErr": "Signed in, but we couldn't check your gates"}, "ar": {"title": "بوابة العملاء", "sub": "سجّل الدخول للتحكم في بوابتك.", "tIn": "تسجيل الدخول", "tUp": "إنشاء حساب", "name": "الاسم الكامل", "email": "البريد الإلكتروني", "pw": "كلمة المرور", "bIn": "تسجيل الدخول", "bUp": "إنشاء حساب", "wait": "يرجى الانتظار…", "fill": "أدخل البريد الإلكتروني وكلمة المرور.", "short": "استخدم 8 أحرف على الأقل لكلمة المرور.", "errCred": "البريد الإلكتروني أو كلمة المرور غير صحيحة.", "checkMail": "تم إنشاء الحساب. تحقق من بريدك لتأكيده ثم سجّل الدخول.", "profErr": "تم تسجيل الدخول لكن تعذّر تحميل ملفك الشخصي", "noProf": "تم تسجيل الدخول لكن تعذّر إنشاء ملفك الشخصي", "signedAs": "مسجّل الدخول باسم", "retry": "حاول مرة أخرى", "signOut": "تسجيل الخروج", "back": "العودة إلى الموقع", "or": "أو", "gG": "المتابعة باستخدام Google", "gA": "المتابعة باستخدام Apple", "badEmail": "هذا البريد الإلكتروني غير مقبول. استخدم بريداً حقيقياً يمكنك الوصول إليه (العناوين التجريبية أو المحجوزة مثل test@gmail.com غير مسموحة).", "devErr": "تم تسجيل الدخول لكن تعذّر التحقق من بواباتك"}};
 let lang="ar";try{lang=localStorage.getItem("am_lang")||"ar"}catch(e){}
 const T=k=>(D[lang]&&D[lang][k])||D.en[k]||k;
 function setLang(l){lang=l;try{localStorage.setItem("am_lang",l)}catch(e){}
@@ -78,19 +91,25 @@ if(window.onLang)window.onLang()}
 document.getElementById("lAR").onclick=()=>setLang("ar");document.getElementById("lEN").onclick=()=>setLang("en");
 setLang(lang);
 let curUser=null;
+const friendly=e=>(e&&(e.code==="email_address_invalid"||/email address.*invalid/i.test(e.message||"")))?T("badEmail"):null;
 function tab(up){$("fIn").hidden=up;$("fUp").hidden=!up;$("tIn").classList.toggle("on",!up);$("tUp").classList.toggle("on",up);banner("")}
 $("tIn").onclick=()=>tab(false);$("tUp").onclick=()=>tab(true);
 function showSigned(u){curUser=u;$("forms").hidden=true;$("signed").hidden=false;$("who").textContent=u.email}
+/* Smart routing: admin -> ../admin/ ; customer with >=1 owned device -> ../app/ ; customer with none -> ../ (shop) */
 async function route(u){
   banner("");
   let {data:p,error,status}=await sb.from("profiles").select("role").eq("id",u.id).maybeSingle();
   if(error){banner(T("profErr")+": "+errText(error,status));showSigned(u);return}
-  if(!p){ /* first login and no DB trigger created the row: create the customer profile (RLS only allows role 'customer') */
-    const r=await sb.from("profiles").insert({id:u.id,email:u.email,full_name:(u.user_metadata||{}).full_name||null,role:"customer"}).select("role").maybeSingle();
+  if(!p){ /* first login (incl. Google/Apple) and no DB trigger created the row: create the customer profile (RLS only allows role 'customer') */
+    const md=u.user_metadata||{};
+    const r=await sb.from("profiles").insert({id:u.id,email:u.email,full_name:md.full_name||md.name||null,role:"customer"}).select("role").maybeSingle();
     if(r.error){banner(T("noProf")+": "+errText(r.error,r.status));showSigned(u);return}
     p=r.data||{role:"customer"};
   }
-  location.href=p.role==="admin"?"../admin/":"../app/";
+  if(p.role==="admin"){location.href="../admin/";return}
+  const d=await sb.from("devices").select("id",{count:"exact",head:true}).eq("owner_id",u.id);
+  if(d.error){banner(T("devErr")+": "+errText(d.error,d.status));showSigned(u);return}
+  location.href=d.count>0?"../app/":"../";
 }
 $("retry").onclick=()=>curUser&&route(curUser);
 $("so").onclick=async()=>{await sb.auth.signOut();curUser=null;$("signed").hidden=true;$("forms").hidden=false;banner("")};
@@ -98,14 +117,19 @@ async function run(btn,key,fn){btn.disabled=true;btn.textContent=T("wait");try{a
 $("fIn").addEventListener("submit",e=>{e.preventDefault();banner("");
   const email=$("e1").value.trim(),password=$("p1").value;if(!email||!password){banner(T("fill"));return}
   run($("b1"),"bIn",async()=>{const {data,error}=await sb.auth.signInWithPassword({email,password});
-    if(error){banner((error.status===400||/invalid/i.test(error.message||""))?T("errCred")+" ("+error.message+")":errText(error,error.status));return}
+    if(error){banner(friendly(error)||((error.status===400||/invalid/i.test(error.message||""))?T("errCred")+" ("+error.message+")":errText(error,error.status)));return}
     await route(data.user)})});
 $("fUp").addEventListener("submit",e=>{e.preventDefault();banner("");
   const email=$("e2").value.trim(),password=$("p2").value,full_name=$("n2").value.trim();
   if(!email||!password){banner(T("fill"));return}if(password.length<8){banner(T("short"));return}
   run($("b2"),"bUp",async()=>{const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name},emailRedirectTo:location.origin+location.pathname}});
-    if(error){banner(errText(error,error.status));return}
+    if(error){banner(friendly(error)||errText(error,error.status));return}
     if(data.session)await route(data.user);else banner(T("checkMail"),"ok")})});
+/* OAuth: redirectTo is this login page's own URL (origin + path), so it already includes your /<repo>/ base on GitHub Pages.
+   Add that exact URL under Supabase -> Authentication -> URL Configuration -> Redirect URLs, and enable the Google / Apple providers. */
+async function oauth(provider){banner("");const {error}=await sb.auth.signInWithOAuth({provider,options:{redirectTo:location.origin+location.pathname}});if(error)banner(errText(error,error.status))}
+$("og").onclick=()=>oauth("google");$("oap").onclick=()=>oauth("apple");
+/* after the OAuth redirect (or any existing session) the session is picked up here and routed the same way */
 sb.auth.getSession().then(({data})=>{if(data.session)route(data.session.user)});
 </script>
 </body>
