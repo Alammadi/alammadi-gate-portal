@@ -1,278 +1,111 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Admin Panel — Alammadi Smart Home Solutions</title>
-  <style>
-    :root {
-      --bg: #0f0f0f;
-      --surface: #181818;
-      --line: #2b2924;
-      --text: #f8f8f8;
-      --muted: #b6b0a4;
-      --gold: #d4a84f;
-      --gold-ink: #141414;
-      --ok: #4ade80;
-      --err: #f87171;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-    }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 16px 24px;
-      border-bottom: 1px solid var(--line);
-      background: var(--surface);
-    }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .mark {
-      width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line);
-      display: grid; place-items: center; color: var(--gold); background: var(--bg);
-    }
-    .brand .ar { font-weight: 700; font-size: 17px; line-height: 1.1; }
-    .brand .en { font-size: 11px; letter-spacing: .18em; color: var(--gold); text-transform: uppercase; }
-    .hdr-actions { display: flex; gap: 8px; align-items: center; }
-    button, select, a.btn {
-      border: 1px solid var(--line); background: var(--bg); color: var(--text);
-      padding: 7px 11px; border-radius: 8px; font-size: 13px; text-decoration: none; cursor: pointer;
-    }
-    button.gold { background: var(--gold); color: var(--gold-ink); border-color: var(--gold); font-weight: 700; }
-    main { max-width: 1140px; margin: 28px auto; padding: 0 20px; display: grid; gap: 22px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px;
-    }
-    h2 { margin: 0 0 12px; font-size: 18px; color: var(--gold); }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
-    th { color: var(--muted); font-weight: 600; }
-    .muted { color: var(--muted); font-size: 13px; }
-    .msg { font-size: 13px; color: var(--muted); min-height: 18px; }
-    .msg.err { color: var(--err); }
-    .msg.ok { color: var(--ok); }
-  </style>
+<meta charset="utf-8">
+<title>Admin Console | العمادي</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f0f0f">
+<meta name="description" content="Alammadi Smart Home Solutions — العمادي. Smart gate control for Dubai villas.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%230f0f0f'/%3E%3Cg transform='translate(12 14) scale(.8)' fill='none' stroke='%23d4a84f' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 104V54a36 36 0 0 1 72 0v50M10 104h100M34 88a26 26 0 0 1 52 0M46 88a14 14 0 0 1 28 0'/%3E%3Ccircle cx='60' cy='88' r='4' fill='%23d4a84f' stroke='none'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0f0f;--s1:#171717;--s2:#1f1d19;--gold:#d4a84f;--tx:#f8f8f8;--mu:#b6b0a4;--ln:#2b2924;--red:#e53935;--grn:#00c853;--yel:#fdd835;--sat:env(safe-area-inset-top,0px);--ar:Cairo,Tahoma,"Segoe UI",system-ui,sans-serif;--en:Montserrat,"Segoe UI",system-ui,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(900px 480px at 50% -140px,rgba(212,168,79,.11),transparent),var(--bg);color:var(--tx);font-family:var(--ar);line-height:1.6;min-height:100vh}
+html[lang=en] body{font-family:var(--en)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}[hidden]{display:none!important}
+.wrap{width:min(100% - 32px,var(--w,560px));margin-inline:auto}
+header.top{position:sticky;top:0;z-index:20;background:rgba(15,15,15,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln);padding-top:var(--sat)}
+header.top .in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px;width:min(100% - 32px,1080px);margin-inline:auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--gold)}.brand .mk{width:36px;height:36px}
+.brand b{display:block;color:var(--tx);font:700 1.2rem/1.1 var(--ar)}.brand small{display:block;font:600 .6rem/1.3 var(--en);letter-spacing:.3em;color:var(--mu)}
+.act{display:flex;gap:8px;align-items:center}
+.lang{display:flex;border:1px solid var(--ln);border-radius:10px;overflow:hidden}.lang button{padding:6px 11px;font-size:.8rem;font-weight:600;color:var(--mu)}.lang button.on{background:var(--gold);color:#17120a}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid var(--ln);background:var(--s1);transition:transform .15s,border-color .2s,opacity .2s}
+.btn:hover{border-color:var(--gold)}.btn:active{transform:scale(.97)}.btn.gold{background:linear-gradient(180deg,#e2b95f,var(--gold));color:#17120a;border-color:var(--gold)}
+.btn.sm{min-height:38px;padding:0 14px;font-size:.86rem;border-radius:10px}.btn:disabled{opacity:.5;cursor:default}
+.card{background:linear-gradient(180deg,var(--s1),var(--s2));border:1px solid var(--ln);border-radius:18px;padding:22px;transition:border-color .2s,transform .2s}
+.banner{padding:12px 16px;border-radius:12px;font-size:.9rem;margin:14px 0;border:1px solid;word-break:break-word}
+.banner.err{background:rgba(229,57,53,.1);border-color:rgba(229,57,53,.4);color:#ff8f88}.banner.ok{background:rgba(0,200,83,.08);border-color:rgba(0,200,83,.35);color:#5fe39a}.banner.warn{background:rgba(253,216,53,.08);border-color:rgba(253,216,53,.35);color:#fde575}
+.sk{border-radius:12px;background:linear-gradient(90deg,#1a1a1a,#262320,#1a1a1a);background-size:200% 100%;animation:sh 1.2s infinite linear}@keyframes sh{to{background-position:-200% 0}}
+label.f{display:block;font-size:.85rem;color:var(--mu);margin-bottom:14px}
+label.f input,.sel{display:block;width:100%;margin-top:6px;height:50px;padding:0 14px;border-radius:12px;border:1px solid var(--ln);background:#0f0f0f}
+label.f input:focus,.sel:focus{border-color:var(--gold);outline:0}
+.pill{display:inline-block;padding:3px 12px;border-radius:99px;font-size:.78rem;font-weight:700;background:#262320;color:var(--mu);border:1px solid var(--ln)}
+.p-OPEN{color:var(--grn)}.p-CLOSED{color:#ff7a72}.p-STOPPED{color:var(--yel)}.p-OPENING,.p-CLOSING{color:var(--gold)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.adm{padding:24px 0 60px}h2{font-size:1.2rem;margin:30px 0 12px;display:flex;justify-content:space-between;align-items:center;gap:10px}.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.88rem}
+th{text-align:start;color:var(--mu);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--ln);white-space:nowrap}td{padding:10px 12px;border-bottom:1px solid var(--ln);vertical-align:middle}tr:hover td{background:rgba(212,168,79,.04)}
+code{font:500 .8rem var(--en);color:var(--mu)}.sel{height:40px;margin:0;min-width:200px;font-size:.85rem}input[type=checkbox]{width:20px;height:20px;accent-color:var(--gold)}.ok{color:var(--grn)}.bad{color:#ff8f88}.mut{color:var(--mu);font-size:.88rem}.rl{font-weight:700}.rl.admin{color:var(--gold)}</style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <div class="mark" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M14 52V28a18 18 0 0 1 36 0v24" />
-          <path d="M6 52h52" />
-          <path d="M22 44a13 13 0 0 1 20 0" />
-        </svg>
-      </div>
-      <div>
-        <div class="ar">العمادي</div>
-        <div class="en">Admin Console</div>
-      </div>
-    </div>
-    <div class="hdr-actions">
-      <a class="btn" href="../app/">Customer View</a>
-      <button id="refreshBtn" type="button">Refresh</button>
-      <button id="logoutBtn" type="button">Sign Out</button>
-    </div>
-  </header>
-
-  <main>
-    <div class="msg" id="statusMsg">Checking admin session...</div>
-
-    <section class="card">
-      <h2>Gates &amp; Customer Linking</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Villa / Device</th>
-              <th>MQTT Prefix</th>
-              <th>State</th>
-              <th>Linked Customer</th>
-              <th>Physical Buttons Add-On</th>
-              <th>Save</th>
-            </tr>
-          </thead>
-          <tbody id="devicesBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>Signed-Up Profiles</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Email</th>
-              <th>Name</th>
-              <th>Role</th>
-              <th>User ID</th>
-            </tr>
-          </thead>
-          <tbody id="profilesBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>Recent Gate Events</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Time</th>
-              <th>Device ID</th>
-              <th>Event / Command</th>
-              <th>Details</th>
-            </tr>
-          </thead>
-          <tbody id="eventsBody"></tbody>
-        </table>
-      </div>
-    </section>
-  </main>
-
-  <script type="module">
-    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-
-    const SUPABASE_URL = 'https://clnhjdsadmkakxyzhcci.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_BoGuRM4Q9ij6XR_6SvOEIA_LiUmW0e3';
-    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-    const statusMsg = document.getElementById('statusMsg');
-    const devicesBody = document.getElementById('devicesBody');
-    const profilesBody = document.getElementById('profilesBody');
-    const eventsBody = document.getElementById('eventsBody');
-
-    const { data: { session } } = await supabase.auth.getSession();
-    if (!session?.user) window.location.replace('../login/');
-
-    const { data: myProfile, error: roleErr } = await supabase
-      .from('profiles')
-      .select('role')
-      .eq('id', session.user.id)
-      .single();
-
-    if (roleErr) {
-      statusMsg.textContent = `Role check failed: ${roleErr.message}`;
-      statusMsg.className = 'msg err';
-      throw roleErr;
-    }
-
-    if (myProfile?.role !== 'admin') {
-      window.location.replace('../app/');
-    }
-
-    function setStatus(text, type = '') {
-      statusMsg.textContent = text;
-      statusMsg.className = 'msg ' + type;
-    }
-
-    async function loadAll() {
-      setStatus('Loading profiles, gates, and events...');
-
-      const [profilesRes, devicesRes, eventsRes] = await Promise.all([
-        supabase.from('profiles').select('id, email, full_name, role, created_at').order('created_at', { ascending: false }),
-        supabase.from('devices').select('*').order('updated_at', { ascending: true }),
-        supabase.from('gate_events').select('*').order('created_at', { ascending: false }).limit(25)
-      ]);
-
-      if (profilesRes.error || devicesRes.error) {
-        setStatus((profilesRes.error || devicesRes.error).message, 'err');
-        return;
-      }
-
-      const profiles = profilesRes.data || [];
-      const devices = devicesRes.data || [];
-      const events = eventsRes.error ? [] : (eventsRes.data || []);
-
-      profilesBody.innerHTML = profiles.map((p) => `
-        <tr>
-          <td>${p.email}</td>
-          <td>${p.full_name || '—'}</td>
-          <td>${p.role}</td>
-          <td class="muted">${p.id}</td>
-        </tr>
-      `).join('');
-
-      devicesBody.innerHTML = '';
-      for (const dev of devices) {
-        const label = dev.villa_name || dev.mqtt_topic_prefix || dev.id;
-        const tr = document.createElement('tr');
-        const options = [
-          `<option value="">Unassigned</option>`,
-          ...profiles.map((p) => `<option value="${p.id}" ${p.id === dev.owner_id ? 'selected' : ''}>${p.email}</option>`)
-        ].join('');
-
-        tr.innerHTML = `
-          <td><strong>${label}</strong></td>
-          <td class="muted">${dev.mqtt_topic_prefix || '—'}</td>
-          <td>${dev.last_state || 'UNKNOWN'}</td>
-          <td><select data-owner>${options}</select></td>
-          <td>
-            <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
-              <input type="checkbox" data-phys ${dev.physical_buttons_enabled ? 'checked' : ''} />
-              <span>Enabled</span>
-            </label>
-          </td>
-          <td><button class="gold" type="button" data-save>Save</button></td>
-        `;
-
-        tr.querySelector('[data-save]').addEventListener('click', async () => {
-          const ownerId = tr.querySelector('[data-owner]').value || null;
-          const physEnabled = tr.querySelector('[data-phys]').checked;
-          setStatus(`Saving ${label}...`);
-
-          const { error } = await supabase
-            .from('devices')
-            .update({
-              owner_id: ownerId,
-              physical_buttons_enabled: physEnabled
-            })
-            .eq('id', dev.id);
-
-          if (error) {
-            setStatus(error.message, 'err');
-            return;
-          }
-          setStatus(`Updated ${label}.`, 'ok');
-        });
-
-        devicesBody.appendChild(tr);
-      }
-
-      if (eventsRes.error) {
-        eventsBody.innerHTML = `<tr><td colspan="4" class="muted">Events table not readable or empty: ${eventsRes.error.message}</td></tr>`;
-      } else if (!events.length) {
-        eventsBody.innerHTML = `<tr><td colspan="4" class="muted">No recent gate events.</td></tr>`;
-      } else {
-        eventsBody.innerHTML = events.map((ev) => `
-          <tr>
-            <td class="muted">${new Date(ev.created_at).toLocaleString()}</td>
-            <td>${ev.device_id || '—'}</td>
-            <td>${ev.event_type || ev.command || 'event'}</td>
-            <td class="muted">${JSON.stringify(ev.payload || ev.meta || {})}</td>
-          </tr>
-        `).join('');
-      }
-
-      setStatus(`Loaded ${profiles.length} profiles and ${devices.length} gates.`, 'ok');
-    }
-
-    document.getElementById('refreshBtn').addEventListener('click', loadAll);
-    document.getElementById('logoutBtn').addEventListener('click', async () => {
-      await supabase.auth.signOut();
-      window.location.replace('../login/');
-    });
-
-    await loadAll();
-  </script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 104V54a36 36 0 0 1 72 0v50M10 104h100M34 88a26 26 0 0 1 52 0M46 88a14 14 0 0 1 28 0"/></g><circle cx="60" cy="88" r="4" fill="currentColor"/></symbol></svg>
+<header class="top"><div class="in"><a class="brand" href="../"><svg class="mk" role="img" aria-label="Alammadi"><use href="#mark"/></svg><span><b>العمادي</b><small>ALAMMADI</small></span></a><div class="act"><a class="btn sm" href="../app/">Customer View</a><button class="btn sm" id="out" type="button">Sign out</button></div></div></header>
+<main class="wrap adm" style="--w:1080px">
+<div id="banner" class="banner err" role="alert" hidden></div><div id="skel"><div class="sk" style="height:160px"></div></div>
+<div id="denied" class="card" hidden><h3>Access denied</h3><p class="mut" id="dtext" style="margin:8px 0 16px"></p><a class="btn gold" href="../app/">Go to Customer View</a></div>
+<div id="main" hidden>
+<h2>Gates <span class="mut" id="gc"></span></h2><div class="card tw" style="padding:6px"><table><thead><tr><th>Villa</th><th>Topic prefix</th><th>State</th><th>Owner</th><th>Wall buttons</th><th></th></tr></thead><tbody id="tg"></tbody></table></div>
+<h2>Signed-up profiles <span class="mut" id="pc"></span></h2><div class="card tw" style="padding:6px"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Created</th></tr></thead><tbody id="tp"></tbody></table></div>
+<h2>Recent gate events <button class="btn sm" id="re" type="button">Refresh</button></h2><div class="card tw" style="padding:6px"><table><thead><tr><th>Time</th><th>Gate</th><th>Event</th><th>Details</th></tr></thead><tbody id="te"></tbody></table><p class="mut" id="en" style="padding:12px" hidden></p></div>
+</div></main>
+<script type="module">
+import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
+/* ===== Supabase config (same on every page) =====
+   KEY NOTE: this project uses the new publishable key below. It is safe to ship in a browser (data access is enforced by RLS).
+   If PostgREST returns 401 with it, either (a) the table is missing GRANT ... TO authenticated / an RLS policy (see the SQL snippet),
+   or (b) your API settings still expect the legacy JWT: paste the legacy "anon" key (eyJ...) from Project Settings -> API Keys here.
+   NEVER put the service_role / secret key in this file. */
+const SUPABASE_URL="https://clnhjdsadmkakxyzhcci.supabase.co";
+const SUPABASE_KEY="sb_publishable_BoGuRM4Q9ij6XR_6SvOEIA_LiUmW0e3";
+const sb=createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const $=id=>document.getElementById(id);
+function banner(text,kind){const b=$("banner");b.textContent=text||"";b.className="banner "+(kind||"err");b.hidden=!text}
+const errText=(e,s)=>[s&&("HTTP "+s),e&&e.code,e&&e.message,e&&e.hint].filter(Boolean).join(" · ");
+const norm=v=>{let x=v;if(typeof x==="string"&&x.trim().startsWith("{")){try{x=JSON.parse(x)}catch(e){}}if(x&&typeof x==="object")x=x.state||x.status||"";x=String(x==null?"":x).trim().toUpperCase();return["CLOSED","OPENING","OPEN","CLOSING","STOPPED"].includes(x)?x:"UNKNOWN"};
+const h=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(n==="class")e.className=v;else if(n.startsWith("on"))e.addEventListener(n.slice(2),v);else if(n==="checked"||n==="value")e[n]=v;else if(v!==false&&v!=null)e.setAttribute(n,v===true?"":v)}k.flat().forEach(c=>e.append(c instanceof Node?c:document.createTextNode(c==null?"":c)));return e};
+const fmt=t=>{const d=new Date(t);return isNaN(d)?"":d.toLocaleString("en-GB",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"})};
+let profiles=[],devices=[];
+$("out").onclick=async()=>{await sb.auth.signOut();location.replace("../login/")};
+const GCOLS="id, owner_id, villa_name, mqtt_topic_prefix, last_state, physical_buttons_enabled, travel_ms, reed_mode, updated_at";
+function renderGates(){const tb=$("tg");tb.innerHTML="";$("gc").textContent="("+devices.length+")";
+  devices.forEach(d=>{const sel=h("select",{class:"sel","aria-label":"Owner"},h("option",{value:""},"— Unassigned —"),profiles.map(p=>h("option",{value:p.id},(p.full_name||"(no name)")+" — "+(p.email||p.id))));sel.value=d.owner_id||"";
+    const cb=h("input",{type:"checkbox",checked:!!d.physical_buttons_enabled,"aria-label":"Physical wall buttons enabled"});const msg=h("span",{class:"mut"});
+    const s=norm(d.last_state);
+    const save=h("button",{class:"btn sm",type:"button",onclick:async()=>{save.disabled=true;msg.className="mut";msg.textContent="Saving…";
+      const {data,error,status}=await sb.from("devices").update({owner_id:sel.value||null,physical_buttons_enabled:cb.checked}).eq("id",d.id).select("id, owner_id, physical_buttons_enabled");
+      save.disabled=false;
+      if(error){msg.className="bad";msg.textContent=errText(error,status);return}
+      if(!data||!data.length){msg.className="bad";msg.textContent="Nothing was updated. An RLS UPDATE policy is probably missing for admins.";return}
+      Object.assign(d,data[0]);msg.className="ok";msg.textContent="Saved ✓"}},"Save");
+    tb.appendChild(h("tr",{},h("td",{},h("b",{},d.villa_name||d.id)),h("td",{},h("code",{},d.mqtt_topic_prefix||"")),h("td",{},h("span",{class:"pill p-"+s},s==="UNKNOWN"?(d.last_state||"—"):s)),h("td",{},sel),h("td",{},cb),h("td",{},save," ",msg)))});
+  if(!devices.length)tb.appendChild(h("tr",{},h("td",{colspan:6,class:"mut"},"No gates found.")))}
+function renderProfiles(){const tb=$("tp");tb.innerHTML="";$("pc").textContent="("+profiles.length+")";
+  profiles.forEach(p=>tb.appendChild(h("tr",{},h("td",{},p.full_name||"—"),h("td",{},p.email||""),h("td",{},h("span",{class:"rl "+p.role},p.role)),h("td",{},fmt(p.created_at)))));
+  if(!profiles.length)tb.appendChild(h("tr",{},h("td",{colspan:4,class:"mut"},"No profiles found.")))}
+async function loadEvents(){const tb=$("te"),note=$("en");tb.innerHTML="";note.hidden=true;
+  const {data,error,status}=await sb.from("gate_events").select("*").order("created_at",{ascending:false}).limit(25);
+  if(error){note.textContent="Events are not readable: "+errText(error,status);note.hidden=false;return}
+  if(!data.length){note.textContent="No events recorded yet.";note.hidden=false;return}
+  const name=id=>(devices.find(d=>d.id===id)||{}).villa_name||id;
+  data.forEach(e=>{let det=e.payload!=null?e.payload:e.meta;if(det&&typeof det==="object")det=JSON.stringify(det);
+    tb.appendChild(h("tr",{},h("td",{},fmt(e.created_at)),h("td",{},name(e.device_id)),h("td",{},e.event_type||e.command||"—"),h("td",{},h("code",{},String(det==null?"":det).slice(0,120)))))})}
+$("re").onclick=loadEvents;
+async function init(){
+  const {data:{session}}=await sb.auth.getSession();if(!session){location.replace("../login/");return}
+  const uid=session.user.id;
+  const {data:me,error,status}=await sb.from("profiles").select("role, email").eq("id",uid).maybeSingle();
+  $("skel").hidden=true;
+  if(error){banner("Couldn't verify your role (profiles query failed): "+errText(error,status));return}      /* exact error, no redirect */
+  if(!me){banner("No profiles row exists for your user id ("+uid+"). Insert one with role 'admin' or check the profiles RLS policy.");return}
+  if(me.role!=="admin"){$("dtext").textContent="You're signed in as "+(me.email||session.user.email)+" with role '"+me.role+"'. This console is for admins only.";$("denied").hidden=false;return}
+  const [g,p]=await Promise.all([sb.from("devices").select(GCOLS).order("villa_name"),sb.from("profiles").select("id, email, full_name, role, created_at").order("created_at",{ascending:false})]);
+  if(g.error)banner("Couldn't load gates: "+errText(g.error,g.status));if(p.error)banner("Couldn't load profiles: "+errText(p.error,p.status));
+  devices=g.data||[];profiles=p.data||[];$("main").hidden=false;renderGates();renderProfiles();loadEvents()}
+init();
+</script>
 </body>
 </html>
