@@ -5,110 +5,186 @@
 <title>My Gate | العمادي</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f0f0f">
+<meta name="description" content="Alammadi Smart Home Solutions — العمادي. Smart gate control for Dubai villas.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%230f0f0f'/%3E%3Cg transform='translate(12 14) scale(.8)' fill='none' stroke='%23d4a84f' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 104V54a36 36 0 0 1 72 0v50M10 104h100M34 88a26 26 0 0 1 52 0M46 88a14 14 0 0 1 28 0'/%3E%3Ccircle cx='60' cy='88' r='4' fill='%23d4a84f' stroke='none'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
 <style>
-  body{margin:0;background:#0f0f0f;color:#f8f8f8;font-family:system-ui,sans-serif}
-  header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid #2b2924;background:#171717}
-  main{max-width:720px;margin:24px auto;padding:0 16px}
-  .card{background:#171717;border:1px solid #2b2924;border-radius:16px;padding:20px;margin-bottom:16px}
-  .err{background:#3b1515;border:1px solid #e53935;color:#ff9e99;padding:12px 14px;border-radius:12px;margin-bottom:16px;white-space:pre-wrap}
-  button,a{color:#17120a;background:#d4a84f;border:0;border-radius:10px;padding:10px 16px;font-weight:700;text-decoration:none;cursor:pointer}
-  .ghost{background:#262320;color:#f8f8f8;border:1px solid #3a3732}
-  textarea{width:100%;min-height:72px;background:#0f0f0f;color:#f8f8f8;border:1px solid #2b2924;border-radius:10px;padding:10px;box-sizing:border-box}
-  .msgs{display:flex;flex-direction:column;gap:8px;max-height:280px;overflow:auto;margin:12px 0}
-  .bub{padding:10px 12px;border-radius:12px;background:#262320;max-width:85%}
-  .me{align-self:flex-end;background:#d4a84f;color:#17120a}
-</style>
+:root{--bg:#0f0f0f;--s1:#171717;--s2:#1f1d19;--gold:#d4a84f;--tx:#f8f8f8;--mu:#b6b0a4;--ln:#2b2924;--red:#e53935;--grn:#00c853;--yel:#fdd835;--sat:env(safe-area-inset-top,0px);--ar:Cairo,Tahoma,"Segoe UI",system-ui,sans-serif;--en:Montserrat,"Segoe UI",system-ui,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(900px 480px at 50% -140px,rgba(212,168,79,.11),transparent),var(--bg);color:var(--tx);font-family:var(--ar);line-height:1.6;min-height:100vh}
+html[lang=en] body{font-family:var(--en)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}[hidden]{display:none!important}
+.wrap{width:min(100% - 32px,var(--w,560px));margin-inline:auto}
+header.top{position:sticky;top:0;z-index:20;background:rgba(15,15,15,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln);padding-top:var(--sat)}
+header.top .in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px;width:min(100% - 32px,1080px);margin-inline:auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--gold)}.brand .mk{width:36px;height:36px}
+.brand b{display:block;color:var(--tx);font:700 1.2rem/1.1 var(--ar)}.brand small{display:block;font:600 .6rem/1.3 var(--en);letter-spacing:.3em;color:var(--mu)}
+.act{display:flex;gap:8px;align-items:center}
+.lang{display:flex;border:1px solid var(--ln);border-radius:10px;overflow:hidden}.lang button{padding:6px 11px;font-size:.8rem;font-weight:600;color:var(--mu)}.lang button.on{background:var(--gold);color:#17120a}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid var(--ln);background:var(--s1);transition:transform .15s,border-color .2s,opacity .2s}
+.btn:hover{border-color:var(--gold)}.btn:active{transform:scale(.97)}.btn.gold{background:linear-gradient(180deg,#e2b95f,var(--gold));color:#17120a;border-color:var(--gold)}
+.btn.sm{min-height:38px;padding:0 14px;font-size:.86rem;border-radius:10px}.btn:disabled{opacity:.5;cursor:default}
+.card{background:linear-gradient(180deg,var(--s1),var(--s2));border:1px solid var(--ln);border-radius:18px;padding:22px;transition:border-color .2s,transform .2s}
+.banner{padding:12px 16px;border-radius:12px;font-size:.9rem;margin:14px 0;border:1px solid;word-break:break-word}
+.banner.err{background:rgba(229,57,53,.1);border-color:rgba(229,57,53,.4);color:#ff8f88}.banner.ok{background:rgba(0,200,83,.08);border-color:rgba(0,200,83,.35);color:#5fe39a}.banner.warn{background:rgba(253,216,53,.08);border-color:rgba(253,216,53,.35);color:#fde575}
+.sk{border-radius:12px;background:linear-gradient(90deg,#1a1a1a,#262320,#1a1a1a);background-size:200% 100%;animation:sh 1.2s infinite linear}@keyframes sh{to{background-position:-200% 0}}
+label.f{display:block;font-size:.85rem;color:var(--mu);margin-bottom:14px}
+label.f input,.sel{display:block;width:100%;margin-top:6px;height:50px;padding:0 14px;border-radius:12px;border:1px solid var(--ln);background:#0f0f0f}
+label.f input:focus,.sel:focus{border-color:var(--gold);outline:0}
+.pill{display:inline-block;padding:3px 12px;border-radius:99px;font-size:.78rem;font-weight:700;background:#262320;color:var(--mu);border:1px solid var(--ln)}
+.p-OPEN{color:var(--grn)}.p-CLOSED{color:#ff7a72}.p-STOPPED{color:var(--yel)}.p-OPENING,.p-CLOSING{color:var(--gold)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+header.top nav{border-top:1px solid var(--ln)}header.top nav .in{height:46px;overflow-x:auto;white-space:nowrap;gap:6px;justify-content:flex-start;scrollbar-width:none}
+header.top nav a,header.top nav button{padding:6px 14px;border-radius:99px;font-size:.88rem;font-weight:600;color:var(--mu);text-decoration:none;flex:none}
+header.top nav a:hover,header.top nav button:hover{color:var(--tx)}header.top nav a.on{color:var(--gold);background:var(--s2)}
+label.f textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border-radius:12px;border:1px solid var(--ln);background:#0f0f0f;resize:vertical}
+label.f textarea:focus{border-color:var(--gold);outline:0}.chk{display:flex;gap:10px;align-items:center;margin-bottom:14px}.chk input{width:20px;height:20px;accent-color:var(--gold)}
+.mut{color:var(--mu);font-size:.9rem}
+.msgs{height:300px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:10px 2px;margin:10px 0}
+.bub{max-width:82%;padding:9px 13px;border-radius:14px;font-size:.92rem;white-space:pre-wrap;word-break:break-word}.bub.me{align-self:flex-end;background:var(--gold);color:#17120a;border-end-end-radius:4px}.bub.ad{align-self:flex-start;background:#262320;border-end-start-radius:4px}
+.bub time{display:block;font-size:.68rem;opacity:.7;margin-top:2px}
+.cform{display:flex;gap:8px}.cform textarea{flex:1;border-radius:12px;border:1px solid var(--ln);background:#0f0f0f;padding:10px 12px;resize:none;min-height:44px}.cform textarea:focus{border-color:var(--gold);outline:0}
+.app{padding:20px 0 50px}.picker{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px}.picker button{white-space:nowrap;padding:8px 16px;border-radius:99px;border:1px solid var(--ln);background:var(--s1);color:var(--mu);font-weight:600}.picker button.on{border-color:var(--gold);color:var(--gold);background:var(--s2)}
+.vh{text-align:center;margin-top:8px}.vh h1{font-size:1.5rem}.vh .pill{margin-top:8px}.upd{text-align:center;color:var(--mu);font-size:.78rem;margin-top:6px}
+.gauge{position:relative;width:min(68vw,250px);margin:18px auto 24px;aspect-ratio:1}.gauge svg{width:100%;height:100%;transform:rotate(-90deg)}.gauge circle{fill:none;stroke-width:12;stroke-linecap:round}.gauge .t{stroke:#262320}.gauge .a{stroke:var(--gold);stroke-dasharray:552.9;stroke-dashoffset:552.9;filter:drop-shadow(0 0 8px rgba(212,168,79,.35))}
+.gauge .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.gauge b{font:700 3.2rem/1 var(--en)}.gauge span{color:var(--mu);font-size:.8rem}
+.ctrl{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cb{height:92px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:800;letter-spacing:.05em;transition:transform .1s,filter .2s,opacity .2s}
+.cb:active:not(:disabled){transform:scale(.94);filter:brightness(.88)}.cb:hover:not(:disabled){filter:brightness(1.08)}.cb.close{background:var(--red);color:#fff}.cb.open{background:var(--grn);color:#04210f}.cb.stop{grid-column:1/-1;width:56%;justify-self:center;background:var(--yel);color:#1a1405;height:74px}
+.cb:disabled{opacity:.45;cursor:progress}.cb.dis{opacity:.35;filter:grayscale(1)}.cb svg{width:28px;height:28px}
+.wall{margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:14px}.wall h3{font-size:1rem}.wall p{color:var(--mu);font-size:.85rem}
+.sw{position:relative;width:62px;height:34px;border-radius:99px;background:#3a3732;flex:none;transition:background .25s}.sw::after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .25s}
+.sw[aria-checked=true]{background:var(--grn)}.sw[aria-checked=true]::after{transform:translateX(28px)}[dir=rtl] .sw[aria-checked=true]::after{transform:translateX(-28px)}.sw:disabled{opacity:.5}.chat{margin-top:24px}.chat h3{font-size:1.1rem}.cform .btn{align-self:flex-end}</style>
 </head>
 <body>
-<header>
-  <strong>العمادي · ALAMMADI</strong>
-  <div style="display:flex;gap:8px">
-    <a class="ghost" href="../">Shop</a>
-    <a class="ghost" href="../login/">Login</a>
-  </div>
-</header>
-<main>
-  <div id="err" class="err" hidden></div>
-  <section class="card" id="statusCard">
-    <h1 id="title" style="margin:0 0 8px">Loading portal…</h1>
-    <p id="sub" style="margin:0 0 14px;color:#b6b0a4">Checking session and devices.</p>
-    <div id="controls" style="display:flex;gap:10px;flex-wrap:wrap" hidden>
-      <button id="btnOpen" type="button">OPEN</button>
-      <button id="btnClose" type="button">CLOSE</button>
-      <button id="btnStop" class="ghost" type="button">STOP</button>
-    </div>
-  </section>
-  <section class="card">
-    <h2 style="margin:0 0 8px">Support Chat</h2>
-    <div id="msgs" class="msgs"></div>
-    <form id="chatForm" style="display:flex;gap:8px;flex-direction:column">
-      <textarea id="chatInput" placeholder="Write a message…"></textarea>
-      <button type="submit">Send</button>
-    </form>
-  </section>
-</main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 104V54a36 36 0 0 1 72 0v50M10 104h100M34 88a26 26 0 0 1 52 0M46 88a14 14 0 0 1 28 0"/></g><circle cx="60" cy="88" r="4" fill="currentColor"/></symbol></svg>
+<header class="top"><div class="in"><a class="brand" href="../"><svg class="mk" role="img" aria-label="Alammadi"><use href="#mark"/></svg><span><b>العمادي</b><small>ALAMMADI</small></span></a><div class="act"><div class="lang" role="group" aria-label="Language"><button id="lAR" type="button">AR</button><button id="lEN" type="button">EN</button></div></div></div><nav aria-label="Main"><div class="in" id="nav"></div></nav></header>
+<main class="wrap app">
+<div id="banner" class="banner err" role="alert" hidden></div>
+<div id="skel"><div class="sk" style="height:34px;width:50%;margin:10px auto"></div><div class="sk" style="width:200px;height:200px;border-radius:50%;margin:24px auto"></div><div class="sk" style="height:92px"></div></div>
+<div id="intro" class="card" style="text-align:center" hidden><h2 style="margin-bottom:8px" data-i18n="introH"></h2><p class="mut" style="margin-bottom:18px" data-i18n="introD"></p><a class="btn gold" href="../#order" data-i18n="introB"></a></div>
+<div id="picker" class="picker" hidden></div>
+<section id="gate" hidden>
+<div class="vh"><h1 id="vn"></h1><span class="pill" id="st"></span></div>
+<div class="gauge" role="img" aria-label="Gate position"><svg viewBox="0 0 200 200"><circle class="t" cx="100" cy="100" r="88"/><circle class="a" id="arc" cx="100" cy="100" r="88"/></svg><div class="c"><b id="pct">0</b><span>%</span></div></div>
+<div class="ctrl"><button class="cb close" id="bCLOSE" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h6m10 0h-6M7 8l4 4-4 4M17 8l-4 4 4 4"/></svg><span></span></button>
+<button class="cb open" id="bOPEN" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12H4m10 0h6M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg><span></span></button>
+<button class="cb stop" id="bSTOP" type="button"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg><span></span></button></div>
+<div class="card wall" id="wall" hidden><div><h3 data-i18n="wall"></h3><p data-i18n="wallD"></p></div><button class="sw" id="sw" type="button" role="switch" aria-checked="true" aria-label="Physical wall buttons"></button></div>
+<div class="upd" id="upd"></div>
+<div class="card wall" id="more" style="margin-top:14px"><div><h3 data-i18n="moreH"></h3><p data-i18n="moreD"></p></div><a class="btn sm" href="../#order" data-i18n="moreB"></a></div></section>
+<section id="chat" class="card chat"><h3 data-i18n="chatH"></h3><p class="mut" data-i18n="chatSub"></p><div id="cerr" class="banner err" role="alert" hidden></div>
+<div class="msgs" id="msgs" aria-live="polite"></div>
+<form class="cform" id="cform"><textarea id="cin" rows="1" maxlength="1000" aria-label="Message"></textarea><button class="btn gold sm" id="cbtn" type="submit" data-i18n="send"></button></form></section></main>
 <script type="module">
-  const SUPABASE_URL = "https://clnhjdsadmkakxyzhcci.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_BoGuRM4Q9ij6XR_6SvOEIA_LiUmW0e3";
-  const errBox = document.getElementById("err");
-  const showErr = (m) => { errBox.hidden = false; errBox.textContent = m; };
-
-  window.addEventListener("error", (e) => showErr("Error: " + (e.message || e.type)));
-  window.addEventListener("unhandledrejection", (e) => showErr("Promise error: " + (e.reason?.message || e.reason)));
-
-  let sb, user;
-  try {
-    const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2");
-    sb = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
-    const { data: { session }, error } = await sb.auth.getSession();
-    if (error) throw error;
-    if (!session) {
-      document.getElementById("title").textContent = "Not signed in";
-      document.getElementById("sub").innerHTML = 'Go to <a href="../login/">Login</a> to sign in.';
-    } else {
-      user = session.user;
-      document.getElementById("title").textContent = "Signed in";
-      document.getElementById("sub").textContent = user.email || user.id;
-      const { data: devs, error: dErr } = await sb.from("devices").select("id,villa_name,last_state").eq("owner_id", user.id);
-      if (dErr) showErr("Devices query: " + dErr.message);
-      else if (devs?.length) {
-        document.getElementById("title").textContent = devs[0].villa_name || "Gate";
-        document.getElementById("sub").textContent = "State: " + (devs[0].last_state || "UNKNOWN");
-        document.getElementById("controls").hidden = false;
-      } else {
-        document.getElementById("sub").textContent = "No gate linked yet.";
-      }
-      loadMsgs();
-    }
-  } catch (e) {
-    showErr("Init failed: " + (e?.message || String(e)));
-    document.getElementById("title").textContent = "Load failed";
-  }
-
-  async function loadMsgs() {
-    if (!sb || !user) return;
-    const { data, error } = await sb.from("messages").select("sender_role,body,created_at").eq("user_id", user.id).order("created_at", { ascending: true }).limit(100);
-    if (error) { showErr("Messages query: " + error.message); return; }
-    const box = document.getElementById("msgs");
-    box.innerHTML = "";
-    (data || []).forEach((m) => {
-      const el = document.createElement("div");
-      el.className = "bub" + (m.sender_role === "customer" ? " me" : "");
-      el.textContent = m.body;
-      box.appendChild(el);
-    });
-  }
-
-  document.getElementById("chatForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const ta = document.getElementById("chatInput");
-    const body = ta.value.trim();
-    if (!body || !sb || !user) return;
-    const { error } = await sb.from("messages").insert({ user_id: user.id, sender_role: "customer", body });
-    if (error) { showErr("Send failed: " + error.message); return; }
-    ta.value = "";
-    loadMsgs();
-  });
+import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
+/* ===== Supabase config (same on every page) =====
+   KEY NOTE: this project uses the new publishable key below. It is safe to ship in a browser (data access is enforced by RLS).
+   If PostgREST returns 401 with it, either (a) the table is missing GRANT ... TO authenticated / an RLS policy (see the SQL snippet),
+   or (b) your API settings still expect the legacy JWT: paste the legacy "anon" key (eyJ...) from Project Settings -> API Keys here.
+   NEVER put the service_role / secret key in this file. */
+const SUPABASE_URL="https://clnhjdsadmkakxyzhcci.supabase.co";
+const SUPABASE_KEY="sb_publishable_BoGuRM4Q9ij6XR_6SvOEIA_LiUmW0e3";
+const sb=createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const $=id=>document.getElementById(id);
+function banner(text,kind){const b=$("banner");b.textContent=text||"";b.className="banner "+(kind||"err");b.hidden=!text}
+const errText=(e,s)=>[s&&("HTTP "+s),e&&e.code,e&&e.message,e&&e.hint].filter(Boolean).join(" · ");
+const norm=v=>{let x=v;if(typeof x==="string"&&x.trim().startsWith("{")){try{x=JSON.parse(x)}catch(e){}}if(x&&typeof x==="object")x=x.state||x.status||"";x=String(x==null?"":x).trim().toUpperCase();return["CLOSED","OPENING","OPEN","CLOSING","STOPPED"].includes(x)?x:"UNKNOWN"};
+const D={"en": {"signOut": "Sign out", "noGates": "No gates are linked to your account yet. Please contact Alammadi.", "s_CLOSED": "CLOSED", "s_OPENING": "OPENING...", "s_OPEN": "OPEN", "s_CLOSING": "CLOSING...", "s_STOPPED": "STOPPED", "s_UNKNOWN": "—", "OPEN": "OPEN", "CLOSE": "CLOSE", "STOP": "STOP", "wall": "Physical wall buttons", "wallD": "Turn your outdoor wall buttons on or off.", "sending": "Sending…", "upd": "Updated", "interlock": "Press STOP first before reversing direction.", "sent": "Command sent", "e401": "Your session expired. Please sign in again.", "e403": "You're not allowed to control this gate.", "e502": "The gate controller couldn't be reached. Please try again.", "eOther": "The command failed. Please try again.", "eTimeout": "No response from the server. Please try again.", "errNet": "Couldn't reach the server. Check your connection.", "loadErr": "Couldn't load your gates", "hint": "Check the API key, GRANTs and RLS policies."}, "ar": {"signOut": "تسجيل الخروج", "noGates": "لا توجد بوابات مرتبطة بحسابك بعد. يرجى التواصل مع العمادي.", "s_CLOSED": "مغلقة", "s_OPENING": "جارٍ الفتح...", "s_OPEN": "مفتوحة", "s_CLOSING": "جارٍ الإغلاق...", "s_STOPPED": "متوقفة", "s_UNKNOWN": "—", "OPEN": "فتح", "CLOSE": "إغلاق", "STOP": "إيقاف", "wall": "أزرار الحائط الخارجية", "wallD": "شغّل أو عطّل أزرار الحائط الخارجية.", "sending": "جارٍ الإرسال…", "upd": "آخر تحديث", "interlock": "اضغط إيقاف أولاً قبل عكس الاتجاه.", "sent": "تم إرسال الأمر", "e401": "انتهت جلستك. سجّل الدخول مرة أخرى.", "e403": "غير مصرّح لك بالتحكم في هذه البوابة.", "e502": "تعذّر الوصول إلى متحكّم البوابة. حاول مرة أخرى.", "eOther": "فشل الأمر. حاول مرة أخرى.", "eTimeout": "لا توجد استجابة من الخادم. حاول مرة أخرى.", "errNet": "تعذّر الاتصال بالخادم. تحقق من الإنترنت.", "loadErr": "تعذّر تحميل بواباتك", "hint": "تحقق من مفتاح API وصلاحيات GRANT وسياسات RLS."}};
+let lang="ar";try{lang=localStorage.getItem("am_lang")||"ar"}catch(e){}
+const T=k=>(D[lang]&&D[lang][k])||D.en[k]||k;
+function setLang(l){lang=l;try{localStorage.setItem("am_lang",l)}catch(e){}
+const h=document.documentElement;h.lang=l;h.dir=l==="ar"?"rtl":"ltr";
+document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=T(e.dataset.i18n));
+document.querySelectorAll("[data-list]").forEach(u=>{u.innerHTML="";T(u.dataset.list).split("|").forEach(t=>{const li=document.createElement("li");li.textContent=t;u.appendChild(li)})});
+document.getElementById("lAR").classList.toggle("on",l==="ar");document.getElementById("lEN").classList.toggle("on",l==="en");
+if(window.onLang)window.onLang()}
+document.getElementById("lAR").onclick=()=>setLang("ar");document.getElementById("lEN").onclick=()=>setLang("en");
+const ROOT="../";
+async function buildNav(active){
+  const nav=$("nav");nav.innerHTML="";const {data:{session}}=await sb.auth.getSession();
+  const add=(href,key,id)=>{const a=document.createElement("a");a.href=href;a.dataset.i18n=key;a.textContent=T(key);if(id&&id===active)a.className="on";nav.appendChild(a)};
+  if(!session){add("#how","nHow");add("#packages","nPack");add("#order","nOrder");add(ROOT+"login/","nLogin");return null}
+  add(ROOT+"app/","nDash","dash");add(ROOT+"#shop","nShop","shop");add(ROOT+"app/#chat","nChat","chat");
+  const {data:p}=await sb.from("profiles").select("role").eq("id",session.user.id).maybeSingle();
+  if(p&&p.role==="admin")add(ROOT+"admin/","nAdmin");
+  const b=document.createElement("button");b.type="button";b.dataset.i18n="nOut";b.textContent=T("nOut");
+  b.onclick=async()=>{await sb.auth.signOut();location.href=ROOT+"login/"};nav.appendChild(b);return session}
+const FN=SUPABASE_URL+"/functions/v1/gate-command";
+const COLS="id, villa_name, last_state, physical_buttons_enabled, travel_ms, updated_at";
+let user,devs=[],curId=null,busy=false,pending=null,cool=0,pct=0,lastT=0,updAt=null,chan=null;
+const cur=()=>devs.find(d=>d.id===curId)||null;
+const physKey=d=>"am_phys_"+d.id;
+const physOn=d=>{try{return localStorage.getItem(physKey(d))!=="0"}catch(e){return true}};
+window.onLang=()=>{render();lockUI();$("cin").placeholder=T("chatPh");renderMsgs(true)};
+function render(){const d=cur();if(!d)return;
+  $("vn").textContent=d.villa_name||d.id;const s=norm(d.last_state);const st=$("st");st.textContent=T("s_"+s);st.className="pill p-"+s;
+  $("wall").hidden=d.physical_buttons_enabled!==true;$("sw").setAttribute("aria-checked",String(physOn(d)));
+  $("upd").textContent=updAt?T("upd")+" "+updAt.toLocaleTimeString(lang==="ar"?"ar-AE":"en-GB"):"";
+  document.querySelectorAll("#picker button").forEach(b=>b.classList.toggle("on",b.dataset.id===curId));lockUI()}
+function lockUI(){const d=cur(),s=d?norm(d.last_state):"UNKNOWN",hold=busy||Date.now()<cool||!d;
+  [["OPEN",s==="CLOSING"],["CLOSE",s==="OPENING"],["STOP",false]].forEach(([c,blk])=>{const b=$("b"+c);b.disabled=hold;b.classList.toggle("dis",blk&&!hold);b.setAttribute("aria-disabled",String(blk));b.querySelector("span").textContent=(busy&&pending===c)?T("sending"):T(c)});
+  $("sw").disabled=hold}
+/* Animated gauge: eases toward the reported state and travels at travel_ms while OPENING/CLOSING */
+function tick(t){const d=cur();if(d){const s=norm(d.last_state),dt=lastT?Math.min(t-lastT,100):0,rate=100/Math.max(1000,d.travel_ms||29000);
+  if(s==="OPEN")pct+=(100-pct)*Math.min(1,dt/250);else if(s==="CLOSED")pct+=(0-pct)*Math.min(1,dt/250);
+  else if(s==="OPENING")pct=Math.min(100,pct+dt*rate);else if(s==="CLOSING")pct=Math.max(0,pct-dt*rate);
+  $("arc").style.strokeDashoffset=552.9*(1-pct/100);$("pct").textContent=Math.round(pct)}
+  lastT=t;requestAnimationFrame(tick)}
+function snap(){const d=cur();if(!d)return;const s=norm(d.last_state);pct=s==="OPEN"?100:s==="CLOSED"?0:pct}
+function msgFor(status,timedOut){if(timedOut)return T("eTimeout");if(!status)return T("errNet");return {401:T("e401"),403:T("e403"),502:T("e502")}[status]||T("eOther")}
+async function send(command){const d=cur();if(!d||busy||Date.now()<cool)return false;
+  busy=true;pending=command;banner("");lockUI();let status=0,ok=false,to=false;
+  try{const {data:{session}}=await sb.auth.getSession();if(!session){location.replace("../login/");return false}
+    const c=new AbortController(),t=setTimeout(()=>{to=true;c.abort()},15000);
+    const r=await fetch(FN,{method:"POST",headers:{Authorization:"Bearer "+session.access_token,apikey:SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify({device_id:d.id,command}),signal:c.signal});
+    clearTimeout(t);status=r.status;ok=r.ok}catch(e){}
+  busy=false;pending=null;cool=Date.now()+1000;lockUI();setTimeout(lockUI,1050);
+  if(ok){banner(T("sent"),"ok");setTimeout(()=>banner(""),3000);[1000,3000].forEach(ms=>setTimeout(refresh,ms));return true}
+  banner(msgFor(status,to)+(status?" (HTTP "+status+")":""));return false}
+["OPEN","CLOSE","STOP"].forEach(c=>$("b"+c).onclick=()=>{const d=cur(),s=d?norm(d.last_state):"UNKNOWN";
+  if((s==="OPENING"&&c==="CLOSE")||(s==="CLOSING"&&c==="OPEN")){banner(T("interlock"),"warn");return}send(c)});
+$("sw").onclick=async()=>{const d=cur();if(!d)return;const next=!physOn(d);
+  if(await send(next?"PHYS_ENABLE":"PHYS_DISABLE")){try{localStorage.setItem(physKey(d),next?"1":"0")}catch(e){}render()}};
+async function refresh(){const d=cur();if(!d)return;
+  const {data,error}=await sb.from("devices").select(COLS).eq("id",d.id).eq("owner_id",user.id).maybeSingle();
+  if(error||!data)return;Object.assign(d,data);updAt=new Date();render()}
+/* ----- Support chat (public.messages) ----- */
+let msgs=[],chatChan=null;
+const cerr=t=>{const b=$("cerr");b.textContent=t||"";b.hidden=!t};
+function renderMsgs(force){const box=$("msgs"),stick=force||box.scrollHeight-box.scrollTop-box.clientHeight<60;box.innerHTML="";
+  if(!msgs.length){const p=document.createElement("p");p.className="mut";p.style.textAlign="center";p.textContent=T("noMsg");box.appendChild(p);return}
+  msgs.forEach(m=>{const d=document.createElement("div");d.className="bub "+(m.sender_role==="customer"?"me":"ad");d.appendChild(document.createTextNode(m.body));
+    const t=document.createElement("time");t.textContent=new Date(m.created_at).toLocaleString(lang==="ar"?"ar-AE":"en-GB",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});d.appendChild(t);box.appendChild(d)});
+  if(stick)box.scrollTop=box.scrollHeight}
+async function loadMsgs(){const {data,error,status}=await sb.from("messages").select("id, sender_role, body, created_at").eq("user_id",user.id).order("created_at",{ascending:true}).limit(300);
+  if(error){cerr(T("chatErr")+": "+errText(error,status));return}cerr("");
+  const changed=data.length!==msgs.length||(data.length&&data[data.length-1].id!==msgs[msgs.length-1].id);msgs=data;if(changed)renderMsgs()}
+$("cform").addEventListener("submit",async e=>{e.preventDefault();const body=$("cin").value.trim();if(!body)return;
+  const btn=$("cbtn");btn.disabled=true;
+  const {data,error,status}=await sb.from("messages").insert({user_id:user.id,sender_role:"customer",body}).select("id, sender_role, body, created_at").maybeSingle();
+  btn.disabled=false;if(error){cerr(T("chatErr")+": "+errText(error,status));return}
+  cerr("");$("cin").value="";if(data&&!msgs.some(m=>m.id===data.id))msgs.push(data);renderMsgs(true)});
+$("cin").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("cform").requestSubmit()}});
+function startChat(){$("cin").placeholder=T("chatPh");loadMsgs();
+  try{chatChan=sb.channel("my-msgs").on("postgres_changes",{event:"INSERT",schema:"public",table:"messages",filter:"user_id=eq."+user.id},p=>{if(!msgs.some(m=>m.id===p.new.id)){msgs.push(p.new);renderMsgs()}}).subscribe()}catch(e){}
+  setInterval(()=>{if(!document.hidden)loadMsgs()},8000)}
+async function init(){
+  const session=await buildNav("dash");if(!session){location.replace("../login/");return}
+  user=session.user;
+  const {data,error,status}=await sb.from("devices").select(COLS).eq("owner_id",user.id).order("villa_name");
+  $("skel").hidden=true;startChat();
+  if(error){banner(T("loadErr")+": "+errText(error,status)+((status===401||status===403)?" — "+T("hint"):""));return}
+  devs=data||[];if(!devs.length){$("intro").hidden=false;return}
+  curId=devs[0].id;updAt=new Date();const pk=$("picker");
+  if(devs.length>1){pk.hidden=false;devs.forEach(d=>{const b=document.createElement("button");b.type="button";b.dataset.id=d.id;b.textContent=d.villa_name||d.id;b.onclick=()=>{curId=d.id;snap();render()};pk.appendChild(b)})}
+  $("gate").hidden=false;snap();render();requestAnimationFrame(tick);
+  try{chan=sb.channel("my-devices").on("postgres_changes",{event:"UPDATE",schema:"public",table:"devices"},p=>{const d=devs.find(x=>x.id===p.new.id);if(d){Object.assign(d,p.new);updAt=new Date();if(d.id===curId)render()}}).subscribe()}catch(e){}
+  setInterval(()=>{if(!document.hidden)refresh()},6000)}
+setLang(lang);init();
 </script>
 </body>
 </html>
