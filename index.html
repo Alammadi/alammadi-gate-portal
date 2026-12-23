@@ -1,204 +1,88 @@
-<!doctype html>
-<html lang="en" dir="ltr">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Alammadi Smart Home Solutions — العمادي</title>
-  <style>
-    :root {
-      --bg: #0f0f0f;
-      --surface: #181818;
-      --line: #2b2924;
-      --text: #f8f8f8;
-      --muted: #b6b0a4;
-      --gold: #d4a84f;
-      --gold-ink: #141414;
-      --paper: #f4efe6;
-      --paper-ink: #141414;
-      --paper-gold: #9e7b34;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-    }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      padding: 16px 28px;
-      border-bottom: 1px solid var(--line);
-      background: rgba(15, 15, 15, 0.92);
-      backdrop-filter: blur(8px);
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .brand-mark {
-      width: 44px;
-      height: 44px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      background: var(--surface);
-      color: var(--gold);
-      flex: 0 0 auto;
-    }
-    .brand-copy .ar {
-      font-weight: 700;
-      font-size: 18px;
-      line-height: 1.1;
-    }
-    .brand-copy .en {
-      font-size: 12px;
-      letter-spacing: 0.22em;
-      color: var(--gold);
-      text-transform: uppercase;
-    }
-    .brand-copy .sub {
-      font-size: 10px;
-      letter-spacing: 0.16em;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-    .actions { display: flex; gap: 10px; align-items: center; }
-    button, a.btn {
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--text);
-      padding: 9px 15px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 14px;
-      cursor: pointer;
-    }
-    a.btn.primary {
-      background: var(--gold);
-      color: var(--gold-ink);
-      border-color: var(--gold);
-      font-weight: 700;
-    }
-    main { max-width: 1020px; margin: 48px auto; padding: 0 20px; }
-    .banner {
-      background: var(--paper);
-      color: var(--paper-ink);
-      border-radius: 16px;
-      padding: 32px;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 24px;
-      align-items: center;
-    }
-    .banner .tag {
-      color: var(--paper-gold);
-      font-weight: 700;
-      font-size: 13px;
-      letter-spacing: 0.08em;
-      margin-bottom: 8px;
-    }
-    h1 { margin: 0 0 10px; font-size: clamp(28px, 4vw, 42px); line-height: 1.12; }
-    p.lead { margin: 0; color: #4a463f; max-width: 58ch; line-height: 1.6; }
-    .banner-icon { color: var(--paper-gold); }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-      margin-top: 24px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 20px;
-    }
-    .card h3 { margin: 0 0 8px; font-size: 18px; color: var(--gold); }
-    .card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
-  </style>
+<meta charset="utf-8">
+<title>العمادي | Alammadi Smart Home Solutions</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f0f0f">
+<meta name="description" content="Alammadi Smart Home Solutions — العمادي. Smart gate control for Dubai villas.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%230f0f0f'/%3E%3Cg transform='translate(12 14) scale(.8)' fill='none' stroke='%23d4a84f' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 104V54a36 36 0 0 1 72 0v50M10 104h100M34 88a26 26 0 0 1 52 0M46 88a14 14 0 0 1 28 0'/%3E%3Ccircle cx='60' cy='88' r='4' fill='%23d4a84f' stroke='none'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0f0f;--s1:#171717;--s2:#1f1d19;--gold:#d4a84f;--tx:#f8f8f8;--mu:#b6b0a4;--ln:#2b2924;--red:#e53935;--grn:#00c853;--yel:#fdd835;--sat:env(safe-area-inset-top,0px);--ar:Cairo,Tahoma,"Segoe UI",system-ui,sans-serif;--en:Montserrat,"Segoe UI",system-ui,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(900px 480px at 50% -140px,rgba(212,168,79,.11),transparent),var(--bg);color:var(--tx);font-family:var(--ar);line-height:1.6;min-height:100vh}
+html[lang=en] body{font-family:var(--en)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}[hidden]{display:none!important}
+.wrap{width:min(100% - 32px,var(--w,560px));margin-inline:auto}
+header.top{position:sticky;top:0;z-index:20;background:rgba(15,15,15,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln);padding-top:var(--sat)}
+header.top .in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px;width:min(100% - 32px,1080px);margin-inline:auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--gold)}.brand .mk{width:36px;height:36px}
+.brand b{display:block;color:var(--tx);font:700 1.2rem/1.1 var(--ar)}.brand small{display:block;font:600 .6rem/1.3 var(--en);letter-spacing:.3em;color:var(--mu)}
+.act{display:flex;gap:8px;align-items:center}
+.lang{display:flex;border:1px solid var(--ln);border-radius:10px;overflow:hidden}.lang button{padding:6px 11px;font-size:.8rem;font-weight:600;color:var(--mu)}.lang button.on{background:var(--gold);color:#17120a}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid var(--ln);background:var(--s1);transition:transform .15s,border-color .2s,opacity .2s}
+.btn:hover{border-color:var(--gold)}.btn:active{transform:scale(.97)}.btn.gold{background:linear-gradient(180deg,#e2b95f,var(--gold));color:#17120a;border-color:var(--gold)}
+.btn.sm{min-height:38px;padding:0 14px;font-size:.86rem;border-radius:10px}.btn:disabled{opacity:.5;cursor:default}
+.card{background:linear-gradient(180deg,var(--s1),var(--s2));border:1px solid var(--ln);border-radius:18px;padding:22px;transition:border-color .2s,transform .2s}
+.banner{padding:12px 16px;border-radius:12px;font-size:.9rem;margin:14px 0;border:1px solid;word-break:break-word}
+.banner.err{background:rgba(229,57,53,.1);border-color:rgba(229,57,53,.4);color:#ff8f88}.banner.ok{background:rgba(0,200,83,.08);border-color:rgba(0,200,83,.35);color:#5fe39a}.banner.warn{background:rgba(253,216,53,.08);border-color:rgba(253,216,53,.35);color:#fde575}
+.sk{border-radius:12px;background:linear-gradient(90deg,#1a1a1a,#262320,#1a1a1a);background-size:200% 100%;animation:sh 1.2s infinite linear}@keyframes sh{to{background-position:-200% 0}}
+label.f{display:block;font-size:.85rem;color:var(--mu);margin-bottom:14px}
+label.f input,.sel{display:block;width:100%;margin-top:6px;height:50px;padding:0 14px;border-radius:12px;border:1px solid var(--ln);background:#0f0f0f}
+label.f input:focus,.sel:focus{border-color:var(--gold);outline:0}
+.pill{display:inline-block;padding:3px 12px;border-radius:99px;font-size:.78rem;font-weight:700;background:#262320;color:var(--mu);border:1px solid var(--ln)}
+.p-OPEN{color:var(--grn)}.p-CLOSED{color:#ff7a72}.p-STOPPED{color:var(--yel)}.p-OPENING,.p-CLOSING{color:var(--gold)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center;padding:56px 0 24px}
+.eyebrow{display:inline-block;font-size:.8rem;font-weight:700;color:var(--gold);letter-spacing:.06em;border:1px solid var(--ln);border-radius:99px;padding:4px 14px;margin-bottom:16px}
+h1{font-size:clamp(2.2rem,6vw,3.7rem);line-height:1.15;font-weight:700;letter-spacing:-.01em}.hero p{color:var(--mu);margin:16px 0 26px;font-size:1.05rem;max-width:52ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.logocard{text-align:center;padding:36px 20px;color:var(--gold);box-shadow:0 0 0 1px rgba(212,168,79,.08),0 30px 80px -30px rgba(212,168,79,.25)}
+.logocard svg{width:120px;height:120px}.logocard .n{font:700 3.4rem/1.2 var(--ar);color:var(--tx);margin-top:6px}.logocard .s{font:600 1.2rem/1.4 var(--ar);color:var(--gold)}
+.logocard hr{width:64px;border:0;border-top:1px solid var(--ln);margin:12px auto}.logocard .e1{font:600 1.15rem/1 var(--en);letter-spacing:.24em;color:#b5b0a5;padding-inline-start:.24em}.logocard .e2{font:500 .64rem/1.4 var(--en);letter-spacing:.24em;color:#b5b0a5;margin-top:6px;padding-inline-start:.24em}
+section.sec{padding:36px 0}h2{font-size:1.6rem;margin-bottom:20px}.g2,.g3{display:grid;gap:16px}.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card:hover{border-color:#4a3f26;transform:translateY(-2px)}.card.feat{border-color:var(--gold)}.card h3{font-size:1.1rem;margin-bottom:6px}.card p{color:var(--mu);font-size:.94rem}
+.price{font:700 2.1rem/1.2 var(--en);margin:6px 0 14px}html[lang=ar] .price{font-family:var(--ar)}
+.card ul{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:8px;color:#e5e0d6;font-size:.94rem}.card li::before{content:"✓";color:var(--gold);margin-inline-end:10px;font-weight:700}
+.tag{display:inline-block;background:var(--gold);color:#17120a;font-size:.72rem;font-weight:800;padding:2px 10px;border-radius:99px;margin-bottom:8px}
+.addon{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}.addon>div{flex:1 1 320px}.addon strong{font:700 1.3rem var(--en);color:var(--gold)}
+details{background:var(--s1);border:1px solid var(--ln);border-radius:14px;padding:16px 18px;margin-bottom:10px}summary{cursor:pointer;font-weight:700}details p{color:var(--mu);margin-top:8px}
+.contact{text-align:center;padding:40px 20px}.contact p{color:var(--mu);margin:8px auto 20px;max-width:50ch}
+footer.f{border-top:1px solid var(--ln);margin-top:30px;padding:28px 0;color:var(--mu);font-size:.9rem;text-align:center}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:32px}}</style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <div class="brand-mark" aria-hidden="true">
-        <svg width="28" height="28" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M14 52V28a18 18 0 0 1 36 0v24" />
-          <path d="M6 52h52" />
-          <path d="M22 44a13 13 0 0 1 20 0" />
-          <path d="M27 48a7 7 0 0 1 10 0" />
-          <circle cx="32" cy="51" r="1.5" fill="currentColor" stroke="none" />
-        </svg>
-      </div>
-      <div class="brand-copy">
-        <div class="ar">العمادي</div>
-        <div class="en">Alammadi</div>
-        <div class="sub">Smart Home Solutions</div>
-      </div>
-    </div>
-    <div class="actions">
-      <button id="langBtn" type="button">AR</button>
-      <a class="btn primary" id="loginLink" href="./login/">Login</a>
-    </div>
-  </header>
-
-  <main>
-    <section class="banner">
-      <div>
-        <div class="tag" id="tagText">حلول المنازل الذكية · SMART HOME SOLUTIONS</div>
-        <h1 id="heroTitle">Automated Gate &amp; Villa Control</h1>
-        <p class="lead" id="heroSub">Direct MQTT gate hardware, role-based access, and optional paid add-ons managed cleanly from your portal.</p>
-      </div>
-      <div class="banner-icon" aria-hidden="true">
-        <svg width="88" height="88" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M14 52V28a18 18 0 0 1 36 0v24" />
-          <path d="M6 52h52" />
-          <path d="M22 44a13 13 0 0 1 20 0" />
-          <path d="M27 48a7 7 0 0 1 10 0" />
-          <circle cx="32" cy="51" r="1.5" fill="currentColor" stroke="none" />
-        </svg>
-      </div>
-    </section>
-
-    <section class="grid">
-      <article class="card">
-        <h3 id="c1Title">Smart Gate Controller</h3>
-        <p id="c1Body">Open, close, and stop your gate with live state feedback and event history.</p>
-      </article>
-      <article class="card">
-        <h3 id="c2Title">Physical Buttons Add-On</h3>
-        <p id="c2Body">Optional wall/remote button enablement controlled by billing status in the admin panel.</p>
-      </article>
-      <article class="card">
-        <h3 id="c3Title">Multi-Villa Portal</h3>
-        <p id="c3Body">Sign in once to view only the villas linked to your account.</p>
-      </article>
-    </section>
-  </main>
-
-  <script>
-    const copy = {
-      en: { dir:'ltr', lang:'en', toggle:'AR', login:'Login', tag:'حلول المنازل الذكية · SMART HOME SOLUTIONS', h1:'Automated Gate & Villa Control', sub:'Direct MQTT gate hardware, role-based access, and optional paid add-ons managed cleanly from your portal.', c1t:'Smart Gate Controller', c1b:'Open, close, and stop your gate with live state feedback and event history.', c2t:'Physical Buttons Add-On', c2b:'Optional wall/remote button enablement controlled by billing status in the admin panel.', c3t:'Multi-Villa Portal', c3b:'Sign in once to view only the villas linked to your account.' },
-      ar: { dir:'rtl', lang:'ar', toggle:'EN', login:'دخول', tag:'العمادي · حلول المنازل الذكية', h1:'تحكم ذكي بالبوابات والفلل', sub:'عتاد MQTT مباشر، صلاحيات حسب الدور، وإضافات مدفوعة تُدار من لوحة المشرف.', c1t:'متحكم البوابة الذكي', c1b:'فتح وإغلاق وإيقاف البوابة مع متابعة الحالة وسجل العمليات.', c2t:'إضافة الأزرار الفيزيائية', c2b:'تفعيل أو تعطيل الأزرار الجدارية حسب حالة الاشتراك من لوحة المشرف.', c3t:'بوابة متعددة الفلل', c3b:'سجّل دخولك مرة واحدة لعرض الفلل المرتبطة بحسابك فقط.' }
-    };
-    let cur = 'en';
-    document.getElementById('langBtn').addEventListener('click', () => {
-      cur = cur === 'en' ? 'ar' : 'en';
-      const t = copy[cur];
-      document.documentElement.lang = t.lang;
-      document.documentElement.dir = t.dir;
-      langBtn.textContent = t.toggle;
-      loginLink.textContent = t.login;
-      tagText.textContent = t.tag;
-      heroTitle.textContent = t.h1;
-      heroSub.textContent = t.sub;
-      c1Title.textContent = t.c1t; c1Body.textContent = t.c1b;
-      c2Title.textContent = t.c2t; c2Body.textContent = t.c2b;
-      c3Title.textContent = t.c3t; c3Body.textContent = t.c3b;
-    });
-  </script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 104V54a36 36 0 0 1 72 0v50M10 104h100M34 88a26 26 0 0 1 52 0M46 88a14 14 0 0 1 28 0"/></g><circle cx="60" cy="88" r="4" fill="currentColor"/></symbol></svg>
+<header class="top"><div class="in"><a class="brand" href="./"><svg class="mk" role="img" aria-label="Alammadi"><use href="#mark"/></svg><span><b>العمادي</b><small>ALAMMADI</small></span></a><div class="act"><div class="lang" role="group" aria-label="Language"><button id="lAR" type="button">AR</button><button id="lEN" type="button">EN</button></div><a class="btn gold sm" href="login/" data-i18n="portal">Portal Login</a></div></div></header>
+<main style="--w:1080px">
+<section class="wrap hero"><div><span class="eyebrow" data-i18n="eyebrow"></span><h1 data-i18n="h1"></h1><p data-i18n="sub"></p><div class="cta"><a class="btn gold" href="#contact" data-i18n="cta1"></a><a class="btn" href="login/" data-i18n="portal"></a></div></div>
+<div class="card logocard"><svg role="img" aria-label="Alammadi archway logo"><use href="#mark"/></svg><div class="n">العمادي</div><div class="s">حلول المنازل الذكية</div><hr><div class="e1">ALAMMADI</div><div class="e2">SMART HOME SOLUTIONS</div></div></section>
+<section class="wrap sec" id="packages"><h2 data-i18n="pkgH"></h2><div class="g2">
+<div class="card"><h3 data-i18n="p1n"></h3><div class="price" data-i18n="p1p"></div><ul data-list="p1f"></ul><a class="btn" style="width:100%" href="#contact" data-i18n="ask"></a></div>
+<div class="card feat"><span class="tag" data-i18n="pop"></span><h3 data-i18n="p2n"></h3><div class="price" data-i18n="p2p"></div><ul data-list="p2f"></ul><a class="btn gold" style="width:100%" href="#contact" data-i18n="ask"></a></div></div></section>
+<section class="wrap sec"><div class="card addon"><div><h3 data-i18n="addH"></h3><p data-i18n="addD"></p></div><strong data-i18n="addP"></strong></div></section>
+<section class="wrap sec"><h2 data-i18n="whyH"></h2><div class="g3">
+<div class="card"><h3 data-i18n="w1t"></h3><p data-i18n="w1d"></p></div><div class="card"><h3 data-i18n="w2t"></h3><p data-i18n="w2d"></p></div><div class="card"><h3 data-i18n="w3t"></h3><p data-i18n="w3d"></p></div></div></section>
+<section class="wrap sec" style="--w:760px"><h2 data-i18n="faqH"></h2>
+<details><summary data-i18n="q1"></summary><p data-i18n="a1"></p></details><details><summary data-i18n="q2"></summary><p data-i18n="a2"></p></details><details><summary data-i18n="q3"></summary><p data-i18n="a3"></p></details><details><summary data-i18n="q4"></summary><p data-i18n="a4"></p></details></section>
+<section class="wrap sec" id="contact"><div class="card contact"><h2 data-i18n="contH"></h2><p data-i18n="contD"></p><a class="btn gold" href="mailto:khalid.alammadi.uae@gmail.com?subject=Smart%20Gate%20Quote" data-i18n="contB"></a></div></section>
+</main><footer class="f" data-i18n="foot"></footer>
+<script>
+const D={"en": {"portal": "Portal Login", "eyebrow": "Smart gate automation · Dubai", "h1": "Your villa gate, on your phone.", "sub": "Alammadi fits a secure smart controller to your existing gate in about 20 minutes. Open, close and stop it from anywhere, and keep your original remotes.", "cta1": "Get a quote", "pkgH": "Packages", "p1n": "Essential Control", "p1p": "950 AED", "p1f": "Smart gate controller|IP65 weather-proof enclosure|20-minute clean install|Secure web portal access|1-year warranty", "p2n": "Complete Automation", "p2p": "1,450 AED", "p2f": "Everything in Essential|Magnetic position sensor|Activity log|Family member access", "pop": "Most popular", "ask": "Ask about this package", "addH": "Optional: Physical Wall Buttons control", "addD": "Switch your outdoor wall buttons off from your phone at night, and back on when you need them. Alammadi enables this per gate, and your original remotes keep working either way.", "addP": "199 AED one-time", "whyH": "Built for Dubai villas", "w1t": "No monthly fees", "w1d": "A secure web portal, not a subscription app. Pin it to your home screen.", "w2t": "Keeps your remotes", "w2d": "Wired in parallel, so you're never locked out if Wi-Fi drops.", "w3t": "Runs on 12V/24V", "w3d": "Uses your gate's existing power. No extra wiring.", "faqH": "Questions", "q1": "Do I need to install an app?", "a1": "No. You sign in to a secure web page and can pin it to your home screen like an app.", "q2": "What if the internet is down?", "a2": "Your original remotes are wired in parallel, so they keep working.", "q3": "Which gates can you upgrade?", "a3": "Most swing and sliding gates on 12V/24V control boards. Send us a photo of your board and we'll confirm.", "q4": "How long does installation take?", "a4": "About 20 minutes, with a clean finish.", "contH": "Ready to upgrade your gate?", "contD": "Tell us about your villa and send a photo of your gate control board. We'll reply with a quote.", "contB": "Email Alammadi", "foot": "Dubai, United Arab Emirates"}, "ar": {"portal": "دخول البوابة", "eyebrow": "أتمتة البوابات الذكية · دبي", "h1": "بوابة فيلتك في جيبك.", "sub": "يركّب العمادي متحكّماً ذكياً وآمناً على بوابتك الحالية خلال 20 دقيقة تقريباً. افتحها وأغلقها وأوقفها من أي مكان، مع بقاء الريموتات الأصلية تعمل.", "cta1": "اطلب عرض سعر", "pkgH": "الباقات", "p1n": "التحكم الأساسي", "p1p": "950 درهم", "p1f": "متحكّم ذكي بالبوابة|علبة IP65 مقاومة للعوامل الجوية|تركيب نظيف خلال 20 دقيقة|دخول آمن إلى بوابة الويب|ضمان سنة", "p2n": "الأتمتة الكاملة", "p2p": "1,450 درهم", "p2f": "كل ما في الباقة الأساسية|حساس مغناطيسي للموضع|سجل النشاط|وصول لأفراد العائلة", "pop": "الأكثر طلباً", "ask": "اسأل عن هذه الباقة", "addH": "اختياري: التحكم بأزرار الحائط", "addD": "عطّل أزرار الحائط الخارجية من هاتفك ليلاً وأعد تفعيلها عند الحاجة. يفعّل العمادي هذه الميزة لكل بوابة، وتبقى الريموتات الأصلية تعمل في الحالتين.", "addP": "199 درهم لمرة واحدة", "whyH": "مصمّم لفلل دبي", "w1t": "بدون رسوم شهرية", "w1d": "بوابة ويب آمنة وليست تطبيق اشتراك. ثبّتها على شاشتك الرئيسية.", "w2t": "ريموتاتك الأصلية تبقى", "w2d": "موصولة بالتوازي، فلن تُحرم من بوابتك إذا انقطع الواي فاي.", "w3t": "يعمل على 12/24 فولت", "w3d": "يستخدم طاقة البوابة الحالية دون أسلاك إضافية.", "faqH": "أسئلة شائعة", "q1": "هل أحتاج لتثبيت تطبيق؟", "a1": "لا. تسجّل الدخول إلى صفحة ويب آمنة ويمكنك تثبيتها على شاشتك الرئيسية كالتطبيق.", "q2": "ماذا لو انقطع الإنترنت؟", "a2": "الريموتات الأصلية موصولة بالتوازي فتستمر في العمل.", "q3": "ما البوابات التي يمكن ترقيتها؟", "a3": "معظم البوابات المتأرجحة والمنزلقة ذات لوحات التحكم 12/24 فولت. أرسل لنا صورة اللوحة وسنؤكد لك.", "q4": "كم يستغرق التركيب؟", "a4": "حوالي 20 دقيقة بتشطيب نظيف.", "contH": "جاهز لترقية بوابتك؟", "contD": "أخبرنا عن فيلتك وأرسل صورة لوحة تحكم البوابة، وسنرد عليك بعرض سعر.", "contB": "راسل العمادي", "foot": "دبي، الإمارات العربية المتحدة"}};
+let lang="ar";try{lang=localStorage.getItem("am_lang")||"ar"}catch(e){}
+const T=k=>(D[lang]&&D[lang][k])||D.en[k]||k;
+function setLang(l){lang=l;try{localStorage.setItem("am_lang",l)}catch(e){}
+const h=document.documentElement;h.lang=l;h.dir=l==="ar"?"rtl":"ltr";
+document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=T(e.dataset.i18n));
+document.querySelectorAll("[data-list]").forEach(u=>{u.innerHTML="";T(u.dataset.list).split("|").forEach(t=>{const li=document.createElement("li");li.textContent=t;u.appendChild(li)})});
+document.getElementById("lAR").classList.toggle("on",l==="ar");document.getElementById("lEN").classList.toggle("on",l==="en");
+if(window.onLang)window.onLang()}
+document.getElementById("lAR").onclick=()=>setLang("ar");document.getElementById("lEN").onclick=()=>setLang("en");
+setLang(lang);
+</script>
 </body>
 </html>
