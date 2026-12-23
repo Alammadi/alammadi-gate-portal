@@ -37,20 +37,35 @@ label.f input:focus,.sel:focus{border-color:var(--gold);outline:0}
 .pill{display:inline-block;padding:3px 12px;border-radius:99px;font-size:.78rem;font-weight:700;background:#262320;color:var(--mu);border:1px solid var(--ln)}
 .p-OPEN{color:var(--grn)}.p-CLOSED{color:#ff7a72}.p-STOPPED{color:var(--yel)}.p-OPENING,.p-CLOSING{color:var(--gold)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+header.top nav{border-top:1px solid var(--ln)}header.top nav .in{height:46px;overflow-x:auto;white-space:nowrap;gap:6px;justify-content:flex-start;scrollbar-width:none}
+header.top nav a,header.top nav button{padding:6px 14px;border-radius:99px;font-size:.88rem;font-weight:600;color:var(--mu);text-decoration:none;flex:none}
+header.top nav a:hover,header.top nav button:hover{color:var(--tx)}header.top nav a.on{color:var(--gold);background:var(--s2)}
+label.f textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border-radius:12px;border:1px solid var(--ln);background:#0f0f0f;resize:vertical}
+label.f textarea:focus{border-color:var(--gold);outline:0}.chk{display:flex;gap:10px;align-items:center;margin-bottom:14px}.chk input{width:20px;height:20px;accent-color:var(--gold)}
+.mut{color:var(--mu);font-size:.9rem}
+.msgs{height:300px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:10px 2px;margin:10px 0}
+.bub{max-width:82%;padding:9px 13px;border-radius:14px;font-size:.92rem;white-space:pre-wrap;word-break:break-word}.bub.me{align-self:flex-end;background:var(--gold);color:#17120a;border-end-end-radius:4px}.bub.ad{align-self:flex-start;background:#262320;border-end-start-radius:4px}
+.bub time{display:block;font-size:.68rem;opacity:.7;margin-top:2px}
+.cform{display:flex;gap:8px}.cform textarea{flex:1;border-radius:12px;border:1px solid var(--ln);background:#0f0f0f;padding:10px 12px;resize:none;min-height:44px}.cform textarea:focus{border-color:var(--gold);outline:0}
 .adm{padding:24px 0 60px}h2{font-size:1.2rem;margin:30px 0 12px;display:flex;justify-content:space-between;align-items:center;gap:10px}.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.88rem}
 th{text-align:start;color:var(--mu);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--ln);white-space:nowrap}td{padding:10px 12px;border-bottom:1px solid var(--ln);vertical-align:middle}tr:hover td{background:rgba(212,168,79,.04)}
-code{font:500 .8rem var(--en);color:var(--mu)}.sel{height:40px;margin:0;min-width:200px;font-size:.85rem}input[type=checkbox]{width:20px;height:20px;accent-color:var(--gold)}.ok{color:var(--grn)}.bad{color:#ff8f88}.mut{color:var(--mu);font-size:.88rem}.rl{font-weight:700}.rl.admin{color:var(--gold)}</style>
+code{font:500 .8rem var(--en);color:var(--mu)}.sel{height:40px;margin:0;min-width:200px;font-size:.85rem}input[type=checkbox]{width:20px;height:20px;accent-color:var(--gold)}.ok{color:var(--grn)}.bad{color:#ff8f88}.mut{color:var(--mu);font-size:.88rem}.rl{font-weight:700}.rl.admin{color:var(--gold)}.inbox{display:grid;grid-template-columns:280px 1fr;min-height:360px}.tl{border-inline-end:1px solid var(--ln);max-height:480px;overflow:auto}.tl button{display:block;width:100%;text-align:start;padding:12px 14px;border-bottom:1px solid var(--ln)}.tl button.on{background:var(--s2)}.tl small{display:block;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.th{display:flex;flex-direction:column;padding:14px;max-height:480px}.th .msgs{flex:1;height:auto;min-height:220px}@media(max-width:760px){.inbox{grid-template-columns:1fr}.tl{border-inline-end:0;border-bottom:1px solid var(--ln);max-height:200px}}
+td.wrapc{min-width:180px;white-space:normal}td a{color:var(--gold)}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 104V54a36 36 0 0 1 72 0v50M10 104h100M34 88a26 26 0 0 1 52 0M46 88a14 14 0 0 1 28 0"/></g><circle cx="60" cy="88" r="4" fill="currentColor"/></symbol></svg>
-<header class="top"><div class="in"><a class="brand" href="../"><svg class="mk" role="img" aria-label="Alammadi"><use href="#mark"/></svg><span><b>العمادي</b><small>ALAMMADI</small></span></a><div class="act"><a class="btn sm" href="../app/">Customer View</a><button class="btn sm" id="out" type="button">Sign out</button></div></div></header>
+<header class="top"><div class="in"><a class="brand" href="../"><svg class="mk" role="img" aria-label="Alammadi"><use href="#mark"/></svg><span><b>العمادي</b><small>ALAMMADI</small></span></a><div class="act"><button class="btn sm" id="out" type="button">Sign out</button></div></div><nav aria-label="Main"><div class="in" id="nav"><a href="#gates">Gates</a><a href="#orders">Orders</a><a href="#inbox">Messages</a><a href="#profiles">Profiles</a><a href="#events">Events</a><a href="../app/">Customer View</a><a href="../#shop">Shop</a></div></nav></header>
 <main class="wrap adm" style="--w:1080px">
 <div id="banner" class="banner err" role="alert" hidden></div><div id="skel"><div class="sk" style="height:160px"></div></div>
 <div id="denied" class="card" hidden><h3>Access denied</h3><p class="mut" id="dtext" style="margin:8px 0 16px"></p><a class="btn gold" href="../app/">Go to Customer View</a></div>
 <div id="main" hidden>
-<h2>Gates <span class="mut" id="gc"></span></h2><div class="card tw" style="padding:6px"><table><thead><tr><th>Villa</th><th>Topic prefix</th><th>State</th><th>Owner</th><th>Wall buttons</th><th></th></tr></thead><tbody id="tg"></tbody></table></div>
-<h2>Signed-up profiles <span class="mut" id="pc"></span></h2><div class="card tw" style="padding:6px"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Created</th></tr></thead><tbody id="tp"></tbody></table></div>
-<h2>Recent gate events <button class="btn sm" id="re" type="button">Refresh</button></h2><div class="card tw" style="padding:6px"><table><thead><tr><th>Time</th><th>Gate</th><th>Event</th><th>Details</th></tr></thead><tbody id="te"></tbody></table><p class="mut" id="en" style="padding:12px" hidden></p></div>
+<h2 id="gates">Gates <span class="mut" id="gc"></span></h2><div class="card tw" style="padding:6px"><table><thead><tr><th>Villa</th><th>Topic prefix</th><th>State</th><th>Owner</th><th>Wall buttons</th><th></th></tr></thead><tbody id="tg"></tbody></table></div>
+<h2 id="orders">Installation orders <span class="mut" id="oc"></span><button class="btn sm" id="ro" type="button">Refresh</button></h2><div class="card tw" style="padding:6px"><table><thead><tr><th>Customer</th><th>Package</th><th>Wall add-on</th><th>Phone</th><th>Area</th><th>Villa address</th><th>Map</th><th>Notes</th><th>Status</th><th>Created</th></tr></thead><tbody id="to"></tbody></table><p class="mut" id="on" style="padding:12px" hidden></p></div>
+<h2 id="inbox">Customer messages <button class="btn sm" id="rm" type="button">Refresh</button></h2><div class="card inbox" style="padding:0;overflow:hidden"><div class="tl" id="tl"></div><div class="th" id="th"></div></div><p class="mut" id="mn" hidden style="margin-top:8px"></p>
+<h2 id="profiles">Signed-up profiles <span class="mut" id="pc"></span></h2><div class="card tw" style="padding:6px"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Created</th></tr></thead><tbody id="tp"></tbody></table></div>
+<h2 id="events">Recent gate events <button class="btn sm" id="re" type="button">Refresh</button></h2><div class="card tw" style="padding:6px"><table><thead><tr><th>Time</th><th>Gate</th><th>Event</th><th>Details</th></tr></thead><tbody id="te"></tbody></table><p class="mut" id="en" style="padding:12px" hidden></p></div>
 </div></main>
 <script type="module">
 import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
@@ -68,7 +83,7 @@ const errText=(e,s)=>[s&&("HTTP "+s),e&&e.code,e&&e.message,e&&e.hint].filter(Bo
 const norm=v=>{let x=v;if(typeof x==="string"&&x.trim().startsWith("{")){try{x=JSON.parse(x)}catch(e){}}if(x&&typeof x==="object")x=x.state||x.status||"";x=String(x==null?"":x).trim().toUpperCase();return["CLOSED","OPENING","OPEN","CLOSING","STOPPED"].includes(x)?x:"UNKNOWN"};
 const h=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(n==="class")e.className=v;else if(n.startsWith("on"))e.addEventListener(n.slice(2),v);else if(n==="checked"||n==="value")e[n]=v;else if(v!==false&&v!=null)e.setAttribute(n,v===true?"":v)}k.flat().forEach(c=>e.append(c instanceof Node?c:document.createTextNode(c==null?"":c)));return e};
 const fmt=t=>{const d=new Date(t);return isNaN(d)?"":d.toLocaleString("en-GB",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"})};
-let profiles=[],devices=[];
+let profiles=[],devices=[],orders=[],msgs=[],sel=null,draft="";const STAT=["pending","scheduled","installed","cancelled"];
 $("out").onclick=async()=>{await sb.auth.signOut();location.replace("../login/")};
 const GCOLS="id, owner_id, villa_name, mqtt_topic_prefix, last_state, physical_buttons_enabled, travel_ms, reed_mode, updated_at";
 function renderGates(){const tb=$("tg");tb.innerHTML="";$("gc").textContent="("+devices.length+")";
@@ -94,6 +109,38 @@ async function loadEvents(){const tb=$("te"),note=$("en");tb.innerHTML="";note.h
   data.forEach(e=>{let det=e.payload!=null?e.payload:e.meta;if(det&&typeof det==="object")det=JSON.stringify(det);
     tb.appendChild(h("tr",{},h("td",{},fmt(e.created_at)),h("td",{},name(e.device_id)),h("td",{},e.event_type||e.command||"—"),h("td",{},h("code",{},String(det==null?"":det).slice(0,120)))))})}
 $("re").onclick=loadEvents;
+const pm=()=>Object.fromEntries(profiles.map(p=>[p.id,p]));
+const who=id=>{const p=pm()[id];return p?(p.full_name||"(no name)")+" — "+(p.email||""):String(id).slice(0,8)+"…"};
+function renderOrders(){const tb=$("to");tb.innerHTML="";$("oc").textContent="("+orders.length+")";
+  orders.forEach(o=>{const st=h("select",{class:"sel","aria-label":"Status"},STAT.map(s=>h("option",{value:s},s)));st.value=STAT.includes(o.status)?o.status:"pending";const msg=h("span",{class:"mut"});
+    const save=h("button",{class:"btn sm",type:"button",onclick:async()=>{save.disabled=true;msg.className="mut";msg.textContent="Saving…";
+      const {data,error,status}=await sb.from("orders").update({status:st.value}).eq("id",o.id).select("id, status");save.disabled=false;
+      if(error){msg.className="bad";msg.textContent=errText(error,status);return}
+      if(!data||!data.length){msg.className="bad";msg.textContent="Nothing updated (check the orders UPDATE policy).";return}
+      o.status=data[0].status;msg.className="ok";msg.textContent="Saved ✓"}},"Save");
+    const map=/^https?:\/\//i.test(o.maps_link||"")?h("a",{href:o.maps_link,target:"_blank",rel:"noopener noreferrer"},"Open map"):"—";
+    tb.appendChild(h("tr",{},h("td",{class:"wrapc"},who(o.user_id)),h("td",{},o.package_name),h("td",{},o.physical_buttons_addon?"Yes":"No"),h("td",{},h("a",{href:"tel:"+String(o.phone||"").replace(/[^+\d]/g,"")},o.phone)),h("td",{},o.area),h("td",{class:"wrapc"},o.villa_address),h("td",{},map),h("td",{class:"wrapc"},o.notes||"—"),h("td",{},st," ",save," ",msg),h("td",{},fmt(o.created_at))))});
+  if(!orders.length)tb.appendChild(h("tr",{},h("td",{colspan:10,class:"mut"},"No orders yet.")))}
+async function loadOrders(){const n=$("on");n.hidden=true;const {data,error,status}=await sb.from("orders").select("*").order("created_at",{ascending:false}).limit(200);
+  if(error){n.textContent="Orders are not readable: "+errText(error,status);n.hidden=false;return}orders=data||[];renderOrders()}
+function threads(){const m=new Map();msgs.forEach(x=>{if(!m.has(x.user_id))m.set(x.user_id,[]);m.get(x.user_id).push(x)});
+  return [...m.entries()].sort((a,b)=>new Date(b[1][b[1].length-1].created_at)-new Date(a[1][a[1].length-1].created_at))}
+function renderInbox(){const tl=$("tl"),th=$("th"),T2=threads();tl.innerHTML="";th.innerHTML="";
+  if(!T2.length){tl.appendChild(h("p",{class:"mut",style:"padding:14px"},"No messages yet."));return}
+  if(!sel||!T2.some(t=>t[0]===sel))sel=T2[0][0];
+  T2.forEach(([uid,list])=>{const last=list[list.length-1];tl.appendChild(h("button",{type:"button",class:uid===sel?"on":"",onclick:()=>{sel=uid;draft="";renderInbox()}},h("b",{},who(uid)),h("small",{},(last.sender_role==="admin"?"You: ":"")+last.body)))});
+  const list=(T2.find(t=>t[0]===sel)||[,[]])[1],box=h("div",{class:"msgs"},list.map(m=>h("div",{class:"bub "+(m.sender_role==="admin"?"me":"ad")},m.body,h("time",{},fmt(m.created_at)))));
+  const ta=h("textarea",{rows:2,maxlength:1000,"aria-label":"Reply",placeholder:"Reply…"});ta.value=draft;ta.addEventListener("input",()=>draft=ta.value);
+  const btn=h("button",{class:"btn gold sm",type:"submit"},"Send reply"),err=h("div",{class:"banner err",hidden:true});
+  const form=h("form",{class:"cform",onsubmit:async e=>{e.preventDefault();const body=ta.value.trim();if(!body)return;btn.disabled=true;err.hidden=true;
+    const {data,error,status}=await sb.from("messages").insert({user_id:sel,sender_role:"admin",body}).select("id, user_id, sender_role, body, created_at").maybeSingle();btn.disabled=false;
+    if(error){err.textContent=errText(error,status);err.hidden=false;return}
+    draft="";if(data)msgs.push(data);renderInbox()}},ta,btn);
+  th.append(h("b",{style:"margin-bottom:6px"},who(sel)),box,err,form);box.scrollTop=box.scrollHeight}
+async function loadMsgs(){const n=$("mn");n.hidden=true;const {data,error,status}=await sb.from("messages").select("id, user_id, sender_role, body, created_at").order("created_at",{ascending:false}).limit(1000);
+  if(error){n.textContent="Messages are not readable: "+errText(error,status);n.hidden=false;return}
+  const next=data.reverse();const changed=next.length!==msgs.length||(next.length&&next[next.length-1].id!==msgs[msgs.length-1].id);msgs=next;if(changed)renderInbox()}
+$("ro").onclick=loadOrders;$("rm").onclick=loadMsgs;
 async function init(){
   const {data:{session}}=await sb.auth.getSession();if(!session){location.replace("../login/");return}
   const uid=session.user.id;
@@ -104,7 +151,7 @@ async function init(){
   if(me.role!=="admin"){$("dtext").textContent="You're signed in as "+(me.email||session.user.email)+" with role '"+me.role+"'. This console is for admins only.";$("denied").hidden=false;return}
   const [g,p]=await Promise.all([sb.from("devices").select(GCOLS).order("villa_name"),sb.from("profiles").select("id, email, full_name, role, created_at").order("created_at",{ascending:false})]);
   if(g.error)banner("Couldn't load gates: "+errText(g.error,g.status));if(p.error)banner("Couldn't load profiles: "+errText(p.error,p.status));
-  devices=g.data||[];profiles=p.data||[];$("main").hidden=false;renderGates();renderProfiles();loadEvents()}
+  devices=g.data||[];profiles=p.data||[];$("main").hidden=false;renderGates();renderProfiles();loadEvents();loadOrders();loadMsgs();setInterval(()=>{if(!document.hidden)loadMsgs()},15000)}
 init();
 </script>
 </body>
