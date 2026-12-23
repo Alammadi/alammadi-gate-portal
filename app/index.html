@@ -71,4 +71,19 @@ label.f textarea:focus{border-color:var(--gold);outline:0}.chk{display:flex;gap:
 <div class="vh"><h1 id="vn"></h1><span class="pill" id="st"></span></div>
 <div class="gauge" role="img" aria-label="Gate position"><svg viewBox="0 0 200 200"><circle class="t" cx="100" cy="100" r="88"/><circle class="a" id="arc" cx="100" cy="100" r="88"/></svg><div class="c"><b id="pct">0</b><span>%</span></div></div>
 <div class="ctrl"><button class="cb close" id="bCLOSE" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h6m10 0h-6M7 8l4 4-4 4M17 8l-4 4 4 4"/></svg><span></span></button>
-<button class="cb open" id="bOPEN" type="button"><svg viewBox="0 0 24 24" fill="
+<button class="cb open" id="bOPEN" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12H4m10 0h6M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg><span></span></button>
+<button class="cb stop" id="bSTOP" type="button"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg><span></span></button></div>
+<div class="card wall" id="wall" hidden><div><h3 data-i18n="wall"></h3><p data-i18n="wallD"></p></div><button class="sw" id="sw" type="button" role="switch" aria-checked="true" aria-label="Physical wall buttons"></button></div>
+<div class="upd" id="upd"></div>
+<div class="card wall" id="more" style="margin-top:14px"><div><h3 data-i18n="moreH"></h3><p data-i18n="moreD"></p></div><a class="btn sm" href="../#order" data-i18n="moreB"></a></div></section>
+<section id="chat" class="card chat"><h3 data-i18n="chatH"></h3><p class="mut" data-i18n="chatSub"></p><div id="cerr" class="banner err" role="alert" hidden></div>
+<div class="msgs" id="msgs" aria-live="polite"></div>
+<form class="cform" id="cform"><textarea id="cin" rows="1" maxlength="1000" aria-label="Message"></textarea><button class="btn gold sm" id="cbtn" type="submit" data-i18n="send"></button></form></section></main>
+<script type="module">
+import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
+const SUPABASE_URL="https://clnhjdsadmkakxyzhcci.supabase.co";
+const SUPABASE_KEY="sb_publishable_BoGuRM4Q9ij6XR_6SvOEIA_LiUmW0e3";
+const sb=createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const $=id=>document.getElementById(id);
+function banner(text,kind){const b=$("banner");b.textContent=text||"";b.className="banner "+(kind||"err");b.hidden=!text}
+const errText=(e,s)=>[s&&("HTTP "+s),e&&e.code,
