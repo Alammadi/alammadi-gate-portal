@@ -1,304 +1,146 @@
-<!doctype html>
-<html lang="en" dir="ltr">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>My Gates — Alammadi Smart Home Solutions</title>
-  <style>
-    :root {
-      --bg: #0f0f0f;
-      --surface: #181818;
-      --line: #2b2924;
-      --text: #f8f8f8;
-      --muted: #b6b0a4;
-      --gold: #d4a84f;
-      --gold-ink: #141414;
-      --ok: #4ade80;
-      --err: #f87171;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-    }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 16px 24px;
-      border-bottom: 1px solid var(--line);
-      background: var(--surface);
-    }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .mark {
-      width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line);
-      display: grid; place-items: center; color: var(--gold); background: var(--bg);
-    }
-    .brand .ar { font-weight: 700; font-size: 17px; line-height: 1.1; }
-    .brand .en { font-size: 11px; letter-spacing: .18em; color: var(--gold); text-transform: uppercase; }
-    .hdr-actions { display: flex; gap: 8px; align-items: center; }
-    button {
-      border: 1px solid var(--line); background: var(--bg); color: var(--text);
-      padding: 8px 13px; border-radius: 8px; font-size: 13px; cursor: pointer;
-    }
-    button.gold { background: var(--gold); color: var(--gold-ink); border-color: var(--gold); font-weight: 700; }
-    main { max-width: 920px; margin: 32px auto; padding: 0 20px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px;
-    }
-    .device-card { cursor: pointer; transition: border-color .15s; }
-    .device-card:hover { border-color: var(--gold); }
-    .pill {
-      display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px;
-      border: 1px solid var(--line); color: var(--gold);
-    }
-    .gate-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-    .gauge-wrap { margin: 20px 0; }
-    .gauge-bar {
-      height: 12px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); overflow: hidden;
-    }
-    .gauge-fill { height: 100%; width: 0%; background: var(--gold); transition: width .35s ease; }
-    .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
-    .controls button { padding: 12px 18px; font-size: 15px; font-weight: 600; }
-    .addon-box {
-      margin-top: 18px; padding: 14px 16px; border-radius: 10px;
-      border: 1px solid var(--line); background: var(--bg);
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-    }
-    .muted { color: var(--muted); font-size: 13px; }
-    .msg { margin-top: 12px; font-size: 13px; color: var(--muted); }
-    .msg.err { color: var(--err); }
-    .msg.ok { color: var(--ok); }
-  </style>
+<meta charset="utf-8">
+<title>My Gate | العمادي</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f0f0f">
+<meta name="description" content="Alammadi Smart Home Solutions — العمادي. Smart gate control for Dubai villas.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%230f0f0f'/%3E%3Cg transform='translate(12 14) scale(.8)' fill='none' stroke='%23d4a84f' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 104V54a36 36 0 0 1 72 0v50M10 104h100M34 88a26 26 0 0 1 52 0M46 88a14 14 0 0 1 28 0'/%3E%3Ccircle cx='60' cy='88' r='4' fill='%23d4a84f' stroke='none'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0f0f;--s1:#171717;--s2:#1f1d19;--gold:#d4a84f;--tx:#f8f8f8;--mu:#b6b0a4;--ln:#2b2924;--red:#e53935;--grn:#00c853;--yel:#fdd835;--sat:env(safe-area-inset-top,0px);--ar:Cairo,Tahoma,"Segoe UI",system-ui,sans-serif;--en:Montserrat,"Segoe UI",system-ui,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(900px 480px at 50% -140px,rgba(212,168,79,.11),transparent),var(--bg);color:var(--tx);font-family:var(--ar);line-height:1.6;min-height:100vh}
+html[lang=en] body{font-family:var(--en)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}[hidden]{display:none!important}
+.wrap{width:min(100% - 32px,var(--w,560px));margin-inline:auto}
+header.top{position:sticky;top:0;z-index:20;background:rgba(15,15,15,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln);padding-top:var(--sat)}
+header.top .in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px;width:min(100% - 32px,1080px);margin-inline:auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--gold)}.brand .mk{width:36px;height:36px}
+.brand b{display:block;color:var(--tx);font:700 1.2rem/1.1 var(--ar)}.brand small{display:block;font:600 .6rem/1.3 var(--en);letter-spacing:.3em;color:var(--mu)}
+.act{display:flex;gap:8px;align-items:center}
+.lang{display:flex;border:1px solid var(--ln);border-radius:10px;overflow:hidden}.lang button{padding:6px 11px;font-size:.8rem;font-weight:600;color:var(--mu)}.lang button.on{background:var(--gold);color:#17120a}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid var(--ln);background:var(--s1);transition:transform .15s,border-color .2s,opacity .2s}
+.btn:hover{border-color:var(--gold)}.btn:active{transform:scale(.97)}.btn.gold{background:linear-gradient(180deg,#e2b95f,var(--gold));color:#17120a;border-color:var(--gold)}
+.btn.sm{min-height:38px;padding:0 14px;font-size:.86rem;border-radius:10px}.btn:disabled{opacity:.5;cursor:default}
+.card{background:linear-gradient(180deg,var(--s1),var(--s2));border:1px solid var(--ln);border-radius:18px;padding:22px;transition:border-color .2s,transform .2s}
+.banner{padding:12px 16px;border-radius:12px;font-size:.9rem;margin:14px 0;border:1px solid;word-break:break-word}
+.banner.err{background:rgba(229,57,53,.1);border-color:rgba(229,57,53,.4);color:#ff8f88}.banner.ok{background:rgba(0,200,83,.08);border-color:rgba(0,200,83,.35);color:#5fe39a}.banner.warn{background:rgba(253,216,53,.08);border-color:rgba(253,216,53,.35);color:#fde575}
+.sk{border-radius:12px;background:linear-gradient(90deg,#1a1a1a,#262320,#1a1a1a);background-size:200% 100%;animation:sh 1.2s infinite linear}@keyframes sh{to{background-position:-200% 0}}
+label.f{display:block;font-size:.85rem;color:var(--mu);margin-bottom:14px}
+label.f input,.sel{display:block;width:100%;margin-top:6px;height:50px;padding:0 14px;border-radius:12px;border:1px solid var(--ln);background:#0f0f0f}
+label.f input:focus,.sel:focus{border-color:var(--gold);outline:0}
+.pill{display:inline-block;padding:3px 12px;border-radius:99px;font-size:.78rem;font-weight:700;background:#262320;color:var(--mu);border:1px solid var(--ln)}
+.p-OPEN{color:var(--grn)}.p-CLOSED{color:#ff7a72}.p-STOPPED{color:var(--yel)}.p-OPENING,.p-CLOSING{color:var(--gold)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.app{padding:20px 0 50px}.picker{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px}.picker button{white-space:nowrap;padding:8px 16px;border-radius:99px;border:1px solid var(--ln);background:var(--s1);color:var(--mu);font-weight:600}.picker button.on{border-color:var(--gold);color:var(--gold);background:var(--s2)}
+.vh{text-align:center;margin-top:8px}.vh h1{font-size:1.5rem}.vh .pill{margin-top:8px}.upd{text-align:center;color:var(--mu);font-size:.78rem;margin-top:6px}
+.gauge{position:relative;width:min(68vw,250px);margin:18px auto 24px;aspect-ratio:1}.gauge svg{width:100%;height:100%;transform:rotate(-90deg)}.gauge circle{fill:none;stroke-width:12;stroke-linecap:round}.gauge .t{stroke:#262320}.gauge .a{stroke:var(--gold);stroke-dasharray:552.9;stroke-dashoffset:552.9;filter:drop-shadow(0 0 8px rgba(212,168,79,.35))}
+.gauge .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.gauge b{font:700 3.2rem/1 var(--en)}.gauge span{color:var(--mu);font-size:.8rem}
+.ctrl{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cb{height:92px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:800;letter-spacing:.05em;transition:transform .1s,filter .2s,opacity .2s}
+.cb:active:not(:disabled){transform:scale(.94);filter:brightness(.88)}.cb:hover:not(:disabled){filter:brightness(1.08)}.cb.close{background:var(--red);color:#fff}.cb.open{background:var(--grn);color:#04210f}.cb.stop{grid-column:1/-1;width:56%;justify-self:center;background:var(--yel);color:#1a1405;height:74px}
+.cb:disabled{opacity:.45;cursor:progress}.cb.dis{opacity:.35;filter:grayscale(1)}.cb svg{width:28px;height:28px}
+.wall{margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:14px}.wall h3{font-size:1rem}.wall p{color:var(--mu);font-size:.85rem}
+.sw{position:relative;width:62px;height:34px;border-radius:99px;background:#3a3732;flex:none;transition:background .25s}.sw::after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .25s}
+.sw[aria-checked=true]{background:var(--grn)}.sw[aria-checked=true]::after{transform:translateX(28px)}[dir=rtl] .sw[aria-checked=true]::after{transform:translateX(-28px)}.sw:disabled{opacity:.5}</style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <div class="mark" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M14 52V28a18 18 0 0 1 36 0v24" />
-          <path d="M6 52h52" />
-          <path d="M22 44a13 13 0 0 1 20 0" />
-        </svg>
-      </div>
-      <div>
-        <div class="ar">العمادي</div>
-        <div class="en">My Gates</div>
-      </div>
-    </div>
-    <div class="hdr-actions">
-      <button id="backBtn" type="button" style="display:none;">All Devices</button>
-      <button id="langBtn" type="button">AR</button>
-      <button id="logoutBtn" type="button">Sign Out</button>
-    </div>
-  </header>
-
-  <main>
-    <section id="pickerView">
-      <h1 style="margin:0 0 6px;font-size:26px;">Select Your Gate</h1>
-      <p class="muted" id="userEmail"></p>
-      <div class="grid" id="deviceList" style="margin-top:18px;"></div>
-      <div class="msg" id="pickerMsg"></div>
-    </section>
-
-    <section id="gateView" style="display:none;">
-      <div class="card">
-        <div class="gate-top">
-          <div>
-            <h1 id="gateName" style="margin:0;font-size:26px;">Gate</h1>
-            <div class="muted" id="gateLocation"></div>
-          </div>
-          <span class="pill" id="gateStatus">UNKNOWN</span>
-        </div>
-
-        <div class="gauge-wrap">
-          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;">
-            <span class="muted">Position Gauge</span>
-            <span id="gaugePct">0%</span>
-          </div>
-          <div class="gauge-bar"><div class="gauge-fill" id="gaugeFill"></div></div>
-        </div>
-
-        <div class="controls">
-          <button class="gold" data-cmd="OPEN" type="button">OPEN</button>
-          <button data-cmd="CLOSE" type="button">CLOSE</button>
-          <button data-cmd="STOP" type="button">STOP</button>
-        </div>
-
-        <div class="addon-box" id="addonBox" style="display:none;">
-          <div>
-            <div style="font-weight:600;">Physical Wall Buttons</div>
-            <div class="muted">Paid add-on active — enable or disable local pushbuttons.</div>
-          </div>
-          <button id="togglePhysBtn" type="button">Enabled</button>
-        </div>
-
-        <div class="msg" id="gateMsg"></div>
-      </div>
-    </section>
-  </main>
-
-  <script type="module">
-    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-
-    const SUPABASE_URL = 'https://clnhjdsadmkakxyzhcci.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_BoGuRM4Q9ij6XR_6SvOEIA_LiUmW0e3';
-    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-    const { data: { session } } = await supabase.auth.getSession();
-    if (!session?.user) window.location.replace('../login/');
-
-    const user = session.user;
-    document.getElementById('userEmail').textContent = user.email || '';
-
-    const pickerView = document.getElementById('pickerView');
-    const gateView = document.getElementById('gateView');
-    const deviceList = document.getElementById('deviceList');
-    const pickerMsg = document.getElementById('pickerMsg');
-    const gateMsg = document.getElementById('gateMsg');
-    const backBtn = document.getElementById('backBtn');
-    const addonBox = document.getElementById('addonBox');
-    const togglePhysBtn = document.getElementById('togglePhysBtn');
-
-    let currentDevice = null;
-    let physActive = true;
-
-    function applyStateGauge(state) {
-      const s = (state || 'UNKNOWN').toUpperCase();
-      document.getElementById('gateStatus').textContent = s;
-      const pct = s === 'OPEN' ? 100 : s === 'OPENING' ? 60 : s === 'CLOSING' ? 35 : 0;
-      document.getElementById('gaugeFill').style.width = pct + '%';
-      document.getElementById('gaugePct').textContent = pct + '%';
-    }
-
-    async function loadDevices() {
-      pickerMsg.textContent = 'Loading your gates...';
-      const { data, error } = await supabase
-        .from('devices')
-        .select('*')
-        .eq('owner_id', user.id)
-        .order('updated_at', { ascending: true });
-
-      if (error) {
-        pickerMsg.textContent = error.message;
-        pickerMsg.className = 'msg err';
-        return;
-      }
-
-      pickerMsg.textContent = '';
-      deviceList.innerHTML = '';
-
-      if (!data?.length) {
-        pickerMsg.textContent = 'No gates are linked to your account yet. Contact Alammadi admin.';
-        return;
-      }
-
-      for (const dev of data) {
-        const label = dev.villa_name || dev.mqtt_topic_prefix || 'Villa Gate';
-        const card = document.createElement('div');
-        card.className = 'card device-card';
-        card.innerHTML = `
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong>${label}</strong>
-            <span class="pill">${dev.last_state || 'UNKNOWN'}</span>
-          </div>
-          <div class="muted" style="margin-top:8px;">${dev.mqtt_topic_prefix || 'Smart Gate'}</div>
-        `;
-        card.addEventListener('click', () => openDevice(dev));
-        deviceList.appendChild(card);
-      }
-    }
-
-    function openDevice(dev) {
-      currentDevice = dev;
-      pickerView.style.display = 'none';
-      gateView.style.display = 'block';
-      backBtn.style.display = 'inline-block';
-      gateMsg.textContent = '';
-
-      document.getElementById('gateName').textContent = dev.villa_name || dev.mqtt_topic_prefix || 'Villa Gate';
-      document.getElementById('gateLocation').textContent = dev.mqtt_topic_prefix || '';
-      applyStateGauge(dev.last_state);
-
-      if (dev.physical_buttons_enabled) {
-        addonBox.style.display = 'flex';
-        physActive = dev.physical_buttons_active !== false;
-        togglePhysBtn.textContent = physActive ? 'Enabled' : 'Disabled';
-      } else {
-        addonBox.style.display = 'none';
-      }
-    }
-
-    async function sendCommand(command) {
-      if (!currentDevice) return;
-      gateMsg.textContent = `Sending ${command}...`;
-      gateMsg.className = 'msg';
-
-      const { data, error } = await supabase.functions.invoke('gate-command', {
-        body: { device_id: currentDevice.id, command }
-      });
-
-      if (error) {
-        gateMsg.textContent = error.message;
-        gateMsg.className = 'msg err';
-        return;
-      }
-
-      if (command === 'OPEN') applyStateGauge('OPENING');
-      if (command === 'CLOSE') applyStateGauge('CLOSING');
-      gateMsg.textContent = data?.message || `${command} sent.`;
-      gateMsg.className = 'msg ok';
-    }
-
-    document.querySelectorAll('[data-cmd]').forEach((btn) => {
-      btn.addEventListener('click', () => sendCommand(btn.dataset.cmd));
-    });
-
-    togglePhysBtn.addEventListener('click', async () => {
-      if (!currentDevice?.physical_buttons_enabled) return;
-      const next = !physActive;
-      const { error } = await supabase.functions.invoke('gate-command', {
-        body: {
-          device_id: currentDevice.id,
-          command: next ? 'PHYS_ENABLE' : 'PHYS_DISABLE'
-        }
-      });
-      if (error) {
-        gateMsg.textContent = error.message;
-        gateMsg.className = 'msg err';
-        return;
-      }
-      physActive = next;
-      togglePhysBtn.textContent = physActive ? 'Enabled' : 'Disabled';
-      gateMsg.textContent = `Physical buttons ${physActive ? 'enabled' : 'disabled'}.`;
-      gateMsg.className = 'msg ok';
-    });
-
-    backBtn.addEventListener('click', () => {
-      currentDevice = null;
-      gateView.style.display = 'none';
-      pickerView.style.display = 'block';
-      backBtn.style.display = 'none';
-      loadDevices();
-    });
-
-    document.getElementById('logoutBtn').addEventListener('click', async () => {
-      await supabase.auth.signOut();
-      window.location.replace('../login/');
-    });
-
-    let ar = false;
-    document.getElementById('langBtn').addEventListener('click', () => {
-      ar = !ar;
-      document.documentElement.dir = ar ? 'rtl' : 'ltr';
-      document.getElementById('langBtn').textContent = ar ? 'EN' : 'AR';
-    });
-
-    await loadDevices();
-  </script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 104V54a36 36 0 0 1 72 0v50M10 104h100M34 88a26 26 0 0 1 52 0M46 88a14 14 0 0 1 28 0"/></g><circle cx="60" cy="88" r="4" fill="currentColor"/></symbol></svg>
+<header class="top"><div class="in"><a class="brand" href="../"><svg class="mk" role="img" aria-label="Alammadi"><use href="#mark"/></svg><span><b>العمادي</b><small>ALAMMADI</small></span></a><div class="act"><div class="lang" role="group" aria-label="Language"><button id="lAR" type="button">AR</button><button id="lEN" type="button">EN</button></div><button class="btn sm" id="out" type="button" data-i18n="signOut"></button></div></div></header>
+<main class="wrap app">
+<div id="banner" class="banner err" role="alert" hidden></div>
+<div id="skel"><div class="sk" style="height:34px;width:50%;margin:10px auto"></div><div class="sk" style="width:200px;height:200px;border-radius:50%;margin:24px auto"></div><div class="sk" style="height:92px"></div></div>
+<div id="nogates" class="card" style="color:var(--mu);text-align:center" hidden data-i18n="noGates"></div>
+<div id="picker" class="picker" hidden></div>
+<section id="gate" hidden>
+<div class="vh"><h1 id="vn"></h1><span class="pill" id="st"></span></div>
+<div class="gauge" role="img" aria-label="Gate position"><svg viewBox="0 0 200 200"><circle class="t" cx="100" cy="100" r="88"/><circle class="a" id="arc" cx="100" cy="100" r="88"/></svg><div class="c"><b id="pct">0</b><span>%</span></div></div>
+<div class="ctrl"><button class="cb close" id="bCLOSE" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h6m10 0h-6M7 8l4 4-4 4M17 8l-4 4 4 4"/></svg><span></span></button>
+<button class="cb open" id="bOPEN" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12H4m10 0h6M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg><span></span></button>
+<button class="cb stop" id="bSTOP" type="button"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg><span></span></button></div>
+<div class="card wall" id="wall" hidden><div><h3 data-i18n="wall"></h3><p data-i18n="wallD"></p></div><button class="sw" id="sw" type="button" role="switch" aria-checked="true" aria-label="Physical wall buttons"></button></div>
+<div class="upd" id="upd"></div></section></main>
+<script type="module">
+import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
+/* ===== Supabase config (same on every page) =====
+   KEY NOTE: this project uses the new publishable key below. It is safe to ship in a browser (data access is enforced by RLS).
+   If PostgREST returns 401 with it, either (a) the table is missing GRANT ... TO authenticated / an RLS policy (see the SQL snippet),
+   or (b) your API settings still expect the legacy JWT: paste the legacy "anon" key (eyJ...) from Project Settings -> API Keys here.
+   NEVER put the service_role / secret key in this file. */
+const SUPABASE_URL="https://clnhjdsadmkakxyzhcci.supabase.co";
+const SUPABASE_KEY="sb_publishable_BoGuRM4Q9ij6XR_6SvOEIA_LiUmW0e3";
+const sb=createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const $=id=>document.getElementById(id);
+function banner(text,kind){const b=$("banner");b.textContent=text||"";b.className="banner "+(kind||"err");b.hidden=!text}
+const errText=(e,s)=>[s&&("HTTP "+s),e&&e.code,e&&e.message,e&&e.hint].filter(Boolean).join(" · ");
+const norm=v=>{let x=v;if(typeof x==="string"&&x.trim().startsWith("{")){try{x=JSON.parse(x)}catch(e){}}if(x&&typeof x==="object")x=x.state||x.status||"";x=String(x==null?"":x).trim().toUpperCase();return["CLOSED","OPENING","OPEN","CLOSING","STOPPED"].includes(x)?x:"UNKNOWN"};
+const D={"en": {"signOut": "Sign out", "noGates": "No gates are linked to your account yet. Please contact Alammadi.", "s_CLOSED": "CLOSED", "s_OPENING": "OPENING...", "s_OPEN": "OPEN", "s_CLOSING": "CLOSING...", "s_STOPPED": "STOPPED", "s_UNKNOWN": "—", "OPEN": "OPEN", "CLOSE": "CLOSE", "STOP": "STOP", "wall": "Physical wall buttons", "wallD": "Turn your outdoor wall buttons on or off.", "sending": "Sending…", "upd": "Updated", "interlock": "Press STOP first before reversing direction.", "sent": "Command sent", "e401": "Your session expired. Please sign in again.", "e403": "You're not allowed to control this gate.", "e502": "The gate controller couldn't be reached. Please try again.", "eOther": "The command failed. Please try again.", "eTimeout": "No response from the server. Please try again.", "errNet": "Couldn't reach the server. Check your connection.", "loadErr": "Couldn't load your gates", "hint": "Check the API key, GRANTs and RLS policies."}, "ar": {"signOut": "تسجيل الخروج", "noGates": "لا توجد بوابات مرتبطة بحسابك بعد. يرجى التواصل مع العمادي.", "s_CLOSED": "مغلقة", "s_OPENING": "جارٍ الفتح...", "s_OPEN": "مفتوحة", "s_CLOSING": "جارٍ الإغلاق...", "s_STOPPED": "متوقفة", "s_UNKNOWN": "—", "OPEN": "فتح", "CLOSE": "إغلاق", "STOP": "إيقاف", "wall": "أزرار الحائط الخارجية", "wallD": "شغّل أو عطّل أزرار الحائط الخارجية.", "sending": "جارٍ الإرسال…", "upd": "آخر تحديث", "interlock": "اضغط إيقاف أولاً قبل عكس الاتجاه.", "sent": "تم إرسال الأمر", "e401": "انتهت جلستك. سجّل الدخول مرة أخرى.", "e403": "غير مصرّح لك بالتحكم في هذه البوابة.", "e502": "تعذّر الوصول إلى متحكّم البوابة. حاول مرة أخرى.", "eOther": "فشل الأمر. حاول مرة أخرى.", "eTimeout": "لا توجد استجابة من الخادم. حاول مرة أخرى.", "errNet": "تعذّر الاتصال بالخادم. تحقق من الإنترنت.", "loadErr": "تعذّر تحميل بواباتك", "hint": "تحقق من مفتاح API وصلاحيات GRANT وسياسات RLS."}};
+let lang="ar";try{lang=localStorage.getItem("am_lang")||"ar"}catch(e){}
+const T=k=>(D[lang]&&D[lang][k])||D.en[k]||k;
+function setLang(l){lang=l;try{localStorage.setItem("am_lang",l)}catch(e){}
+const h=document.documentElement;h.lang=l;h.dir=l==="ar"?"rtl":"ltr";
+document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=T(e.dataset.i18n));
+document.querySelectorAll("[data-list]").forEach(u=>{u.innerHTML="";T(u.dataset.list).split("|").forEach(t=>{const li=document.createElement("li");li.textContent=t;u.appendChild(li)})});
+document.getElementById("lAR").classList.toggle("on",l==="ar");document.getElementById("lEN").classList.toggle("on",l==="en");
+if(window.onLang)window.onLang()}
+document.getElementById("lAR").onclick=()=>setLang("ar");document.getElementById("lEN").onclick=()=>setLang("en");
+const FN=SUPABASE_URL+"/functions/v1/gate-command";
+const COLS="id, villa_name, last_state, physical_buttons_enabled, travel_ms, updated_at";
+let user,devs=[],curId=null,busy=false,pending=null,cool=0,pct=0,lastT=0,updAt=null,chan=null;
+const cur=()=>devs.find(d=>d.id===curId)||null;
+const physKey=d=>"am_phys_"+d.id;
+const physOn=d=>{try{return localStorage.getItem(physKey(d))!=="0"}catch(e){return true}};
+window.onLang=()=>{render();lockUI()};
+$("out").onclick=async()=>{await sb.auth.signOut();location.replace("../login/")};
+function render(){const d=cur();if(!d)return;
+  $("vn").textContent=d.villa_name||d.id;const s=norm(d.last_state);const st=$("st");st.textContent=T("s_"+s);st.className="pill p-"+s;
+  $("wall").hidden=d.physical_buttons_enabled!==true;$("sw").setAttribute("aria-checked",String(physOn(d)));
+  $("upd").textContent=updAt?T("upd")+" "+updAt.toLocaleTimeString(lang==="ar"?"ar-AE":"en-GB"):"";
+  document.querySelectorAll("#picker button").forEach(b=>b.classList.toggle("on",b.dataset.id===curId));lockUI()}
+function lockUI(){const d=cur(),s=d?norm(d.last_state):"UNKNOWN",hold=busy||Date.now()<cool||!d;
+  [["OPEN",s==="CLOSING"],["CLOSE",s==="OPENING"],["STOP",false]].forEach(([c,blk])=>{const b=$("b"+c);b.disabled=hold;b.classList.toggle("dis",blk&&!hold);b.setAttribute("aria-disabled",String(blk));b.querySelector("span").textContent=(busy&&pending===c)?T("sending"):T(c)});
+  $("sw").disabled=hold}
+/* Animated gauge: eases toward the reported state and travels at travel_ms while OPENING/CLOSING */
+function tick(t){const d=cur();if(d){const s=norm(d.last_state),dt=lastT?Math.min(t-lastT,100):0,rate=100/Math.max(1000,d.travel_ms||29000);
+  if(s==="OPEN")pct+=(100-pct)*Math.min(1,dt/250);else if(s==="CLOSED")pct+=(0-pct)*Math.min(1,dt/250);
+  else if(s==="OPENING")pct=Math.min(100,pct+dt*rate);else if(s==="CLOSING")pct=Math.max(0,pct-dt*rate);
+  $("arc").style.strokeDashoffset=552.9*(1-pct/100);$("pct").textContent=Math.round(pct)}
+  lastT=t;requestAnimationFrame(tick)}
+function snap(){const d=cur();if(!d)return;const s=norm(d.last_state);pct=s==="OPEN"?100:s==="CLOSED"?0:pct}
+function msgFor(status,timedOut){if(timedOut)return T("eTimeout");if(!status)return T("errNet");return {401:T("e401"),403:T("e403"),502:T("e502")}[status]||T("eOther")}
+async function send(command){const d=cur();if(!d||busy||Date.now()<cool)return false;
+  busy=true;pending=command;banner("");lockUI();let status=0,ok=false,to=false;
+  try{const {data:{session}}=await sb.auth.getSession();if(!session){location.replace("../login/");return false}
+    const c=new AbortController(),t=setTimeout(()=>{to=true;c.abort()},15000);
+    const r=await fetch(FN,{method:"POST",headers:{Authorization:"Bearer "+session.access_token,apikey:SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify({device_id:d.id,command}),signal:c.signal});
+    clearTimeout(t);status=r.status;ok=r.ok}catch(e){}
+  busy=false;pending=null;cool=Date.now()+1000;lockUI();setTimeout(lockUI,1050);
+  if(ok){banner(T("sent"),"ok");setTimeout(()=>banner(""),3000);[1000,3000].forEach(ms=>setTimeout(refresh,ms));return true}
+  banner(msgFor(status,to)+(status?" (HTTP "+status+")":""));return false}
+["OPEN","CLOSE","STOP"].forEach(c=>$("b"+c).onclick=()=>{const d=cur(),s=d?norm(d.last_state):"UNKNOWN";
+  if((s==="OPENING"&&c==="CLOSE")||(s==="CLOSING"&&c==="OPEN")){banner(T("interlock"),"warn");return}send(c)});
+$("sw").onclick=async()=>{const d=cur();if(!d)return;const next=!physOn(d);
+  if(await send(next?"PHYS_ENABLE":"PHYS_DISABLE")){try{localStorage.setItem(physKey(d),next?"1":"0")}catch(e){}render()}};
+async function refresh(){const d=cur();if(!d)return;
+  const {data,error}=await sb.from("devices").select(COLS).eq("id",d.id).eq("owner_id",user.id).maybeSingle();
+  if(error||!data)return;Object.assign(d,data);updAt=new Date();render()}
+async function init(){
+  const {data:{session}}=await sb.auth.getSession();if(!session){location.replace("../login/");return}
+  user=session.user;
+  const {data,error,status}=await sb.from("devices").select(COLS).eq("owner_id",user.id).order("villa_name");
+  $("skel").hidden=true;
+  if(error){banner(T("loadErr")+": "+errText(error,status)+((status===401||status===403)?" — "+T("hint"):""));return}
+  devs=data||[];if(!devs.length){$("nogates").hidden=false;return}
+  curId=devs[0].id;updAt=new Date();const pk=$("picker");
+  if(devs.length>1){pk.hidden=false;devs.forEach(d=>{const b=document.createElement("button");b.type="button";b.dataset.id=d.id;b.textContent=d.villa_name||d.id;b.onclick=()=>{curId=d.id;snap();render()};pk.appendChild(b)})}
+  $("gate").hidden=false;snap();render();requestAnimationFrame(tick);
+  try{chan=sb.channel("my-devices").on("postgres_changes",{event:"UPDATE",schema:"public",table:"devices"},p=>{const d=devs.find(x=>x.id===p.new.id);if(d){Object.assign(d,p.new);updAt=new Date();if(d.id===curId)render()}}).subscribe()}catch(e){}
+  setInterval(()=>{if(!document.hidden)refresh()},6000)}
+setLang(lang);init();
+</script>
 </body>
 </html>
